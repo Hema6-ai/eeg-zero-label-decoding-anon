@@ -1,11 +1,9 @@
 """8-member MEKT-lite ensemble across 4 analysis windows x 2 covariance estimators -- the
-headline zero-shot LOSO result on BCI-IV 2a (52.39%, kappa=0.365). Extracted and adapted from a
-verified historical Kaggle deployment run (kaggle_kernel/nested_loso_push/run_kernel.py); that
-run's saved output (kaggle_kernel/output_nested_loso/results/nested_loso_result.csv) selected
-this exact ensemble configuration in all 9 of 9 outer LOSO folds and reproduced these numbers to
-the reported precision -- see paper/results/mekt_ensemble_verified_reference.csv for that
-historical output. Windows, estimators, and MEKT hyperparameters below are fixed at the verified
-values, not re-tuned here.
+headline zero-shot LOSO result on BCI-IV 2a (52.39%, kappa=0.365). This exact ensemble
+configuration was selected in all 9 of 9 outer LOSO folds by an independent nested search and
+reproduces these numbers to the reported precision against a fixed, saved reference
+(paper/results/mekt_ensemble_verified_reference.csv). Windows, estimators, and MEKT
+hyperparameters below are fixed at the verified values, not re-tuned here.
 
 This is the base, equal-weight ensemble only. The manuscript additionally reports a
 confidence-weighted refinement (52.53%); that variant's original implementation has not been

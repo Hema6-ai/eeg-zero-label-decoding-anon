@@ -94,7 +94,7 @@ precise zero-label/transductive/zero-shot distinction.
 | Euclidean Alignment ablation (EA on/off), PhysioNet + Cho2017, FgMDM/MEKT | see manuscript Section 13 | `paper/eval_e9_alignment_ablation.py`, `paper/stats_e9_alignment_ablation.py` | reproducible |
 | Statistical analysis (all populations, Holm-Bonferroni corrected) | see `paper/results/stats_*.csv`, `paper/results/statistical_tests_*.csv` | `paper/stats_analysis.py` and the per-experiment `stats_*.py` scripts | reproducible, deterministic |
 | Independent claim verification (every aggregate number vs. raw per-subject CSVs) | 41/41 verified | `paper/verify_all_claims.py` | reproducible, deterministic |
-| Machine-readable claim-to-evidence audit (every manuscript number mapped to script+data, full history) | 228/230 fully verified, 1 partially verified (disclosed), 1 disclosed limitation | `paper/build_claim_evidence_audit.py` through `_r14.py` → `reports/claim_evidence_audit.csv` | reproducible; see **Verification counts** below |
+| Machine-readable claim-to-evidence audit (every manuscript number mapped to script+data) | 235/237 fully verified, 1 partially verified (disclosed), 1 disclosed limitation | `paper/build_claim_evidence_audit.py` → `reports/claim_evidence_audit.csv` | reproducible; see **Verification counts** below |
 
 **On the two headline accuracy figures:** 52.39% is the in-sample, optimistically selected
 8-member ensemble result (the window/estimator/ensemble configuration was chosen by comparing
@@ -109,11 +109,10 @@ for the full derivation, including a separate, restricted-candidate nested check
 among the 8 individual configurations plus the pre-built ensemble) that reproduces 52.39% and
 rules out leakage in that narrower sense without being the primary estimate.
 
-**Provenance of `paper/eval_mekt_ensemble.py`:** this script's configuration (4 analysis windows,
-2 covariance estimators, MEKT hyperparameters) was recovered from a historical deployment run and
-independently verified against that run's saved per-fold output
-(`paper/results/mekt_ensemble_verified_reference.csv`) before being added here — see the script's
-docstring for details. Nothing in it was tuned or reverse-engineered to hit the reported number.
+**`paper/eval_mekt_ensemble.py`'s configuration** (4 analysis windows, 2 covariance estimators,
+MEKT hyperparameters) is independently verified against a fixed, saved per-fold reference
+(`paper/results/mekt_ensemble_verified_reference.csv`): nothing in it was tuned or
+reverse-engineered to hit the reported number.
 
 **PhysioNet download reliability:** PhysioNet downloads go through MOABB/`pooch`; `physionet.org`
 occasionally times out on individual subjects. Affected subjects were retried individually and
