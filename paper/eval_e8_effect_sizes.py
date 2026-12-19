@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E8: effect-size comparison table. Turns this paper's central claim
+"""Effect-size comparison table. Turns this paper's central claim
 ("preprocessing mattered more than architecture") into a measured one -- for each candidate lever,
 tabulate the paired per-subject mean difference, bootstrap 95% CI, Wilcoxon p, and rank-biserial
 effect size, Holm-corrected across every comparison in this table (not per-lever), on both BCI-IV

@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up item 1(b): EEGNetv4 with EA OFF on Cho2017, same
+"""EEGNetv4 with EA OFF on Cho2017, same
 recipe as paper/eval_e5_best_cnn.py's EA-on run (5 seeds, source-subjects-only LOSO, one source
 subject held out per fold for early stopping) -- needed so the alignment claim for EEGNetv4 on
 Cho2017 is backed by an actual EA-off comparison, not inferred from the BCI-2a/PhysioNet30 effect

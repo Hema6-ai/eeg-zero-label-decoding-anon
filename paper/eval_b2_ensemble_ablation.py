@@ -1,4 +1,4 @@
-"""Reviewer BqRQ, Round 9, Task B2: ensemble-gain ablation.
+"""Ensemble-gain ablation.
 
 Task as given (verbatim): "Ensemble gain ablation on PhysioNet and Cho2017 (and BCI-IV 2a): rows
 = single MEKT-lite (k=100, untuned); single MEKT-lite (tuned); MEKT-lite + best window; + best

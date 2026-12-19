@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E3: replicate the preprocessing-vs-architecture factorial
+"""Replicate the preprocessing-vs-architecture factorial
 (Section 10.1, paper/eval_factorial.py) at PhysioNet scale (up to 109 subjects, 12x the sample of
 BCI-IV 2a) -- directly answers reviewer Critical Issue 2 ("strengthen the statistical evidence for
 time-window selection and covariance estimation; distinguish statistically-supported findings from

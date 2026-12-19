@@ -1,10 +1,10 @@
 """Extends reports/claim_evidence_audit.csv with every quantitative claim added to the manuscript
-for Reviewer BqRQ's Group 3 (GPU) experiments: C1 equal-budget architecture tuning at full
+for C1 equal-budget architecture tuning at full
 population scale, C2 Shallow/ATCNet-at-n=109 paired comparisons, C3 SPDNet source-pool-size curve,
 C4 ATCNet tuned-vs-untuned retraining diagnostics, C5 input-convention/z-scoring ablation, C6
 LaBraM preprocessing one-factor-at-a-time decomposition, and C7 SupCon fix-attempt trajectory.
 Appends to the existing CSV rather than replacing it. Every row's numbers are read directly from
-the paper/results/*.csv files produced this round, not typed by hand.
+the paper/results/*.csv files, not typed by hand.
 
     python -m paper.build_claim_evidence_audit_r5
 """
@@ -20,12 +20,12 @@ FIELDNAMES = ["claim_id", "manuscript_claim", "section", "result_file", "script"
               "prediction_artifact", "stats_script", "verification_status", "discrepancy_or_limitation"]
 
 SECTION_C1C2C4 = ("Section \"A fairness check: equal-budget hyperparameter tuning at full "
-                   "population scale\", response to Reviewer BqRQ")
+                   "population scale\"")
 SECTION_C3 = SECTION_C1C2C4
-SECTION_C4_DIAG = "Appendix \"ShallowFBCSPNet/ATCNet PhysioNet non-generalization: train/val/test diagnostics\", response to Reviewer BqRQ"
-SECTION_C5 = "Section \"Isolating representation quality from the transfer mechanism\", response to Reviewer BqRQ"
-SECTION_C6 = "Section \"LaBraM: frozen zero-shot evaluation and source-only fine-tuning\", response to Reviewer BqRQ"
-SECTION_C7 = "Appendix \"SupCon collapse: debugging detail and fix attempt\", response to Reviewer BqRQ"
+SECTION_C4_DIAG = "Appendix \"ShallowFBCSPNet/ATCNet PhysioNet non-generalization: train/val/test diagnostics\""
+SECTION_C5 = "Section \"Isolating representation quality from the transfer mechanism\""
+SECTION_C6 = "Section \"LaBraM: frozen zero-shot evaluation and source-only fine-tuning\""
+SECTION_C7 = "Appendix \"SupCon collapse: debugging detail and fix attempt\""
 
 ROWS = []
 
@@ -195,7 +195,7 @@ def main():
         writer.writerows(ROWS)
     n_total = len(ROWS)
     n_failed = sum(1 for r in ROWS if r["verification_status"] in ("MISMATCH", "ROW_NOT_FOUND", "FAIL"))
-    print(f"Appended {n_total} Round-9 (Reviewer BqRQ, Group 3/GPU) claim rows to {OUT_PATH}")
+    print(f"Appended {n_total} claim rows to {OUT_PATH}")
     print(f"{n_total - n_failed}/{n_total} not-failed; {n_failed} MISMATCH/FAIL")
     for r in ROWS:
         if r["verification_status"] in ("MISMATCH", "ROW_NOT_FOUND", "FAIL"):

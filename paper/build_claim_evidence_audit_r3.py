@@ -1,5 +1,5 @@
-"""Extends reports/claim_evidence_audit.csv with every quantitative claim added for Reviewer
-c1um's matched-protocol SPDNet fairness check (TMLR revision round 3, Section 13.3). Appends to
+"""Extends reports/claim_evidence_audit.csv with every quantitative claim added for
+the matched-protocol SPDNet fairness check (Section 13.3). Appends to
 the existing CSV rather than replacing it. Every row's numbers are read directly from
 paper/results/stats_spdnet_matched_protocol.csv or the raw per-subject CSVs, not typed by hand.
 
@@ -16,7 +16,7 @@ STATS_PATH = os.path.join(RESULTS_DIR, "stats_spdnet_matched_protocol.csv")
 FIELDNAMES = ["claim_id", "manuscript_claim", "section", "result_file", "script", "config",
               "prediction_artifact", "stats_script", "verification_status", "discrepancy_or_limitation"]
 
-SECTION = "Section 13.3 (\"A fairness check: SPDNet under the matched protocol\"), response to Reviewer c1um"
+SECTION = "Section 13.3 (\"A fairness check: SPDNet under the matched protocol\"), "
 SCRIPT = "paper/eval_spdnet_matched_protocol.py"
 STATS_SCRIPT = "paper/stats_spdnet_matched_protocol.py"
 
@@ -111,7 +111,7 @@ def main():
         writer.writerows(ROWS)
     n_total = len(ROWS)
     n_failed = sum(1 for r in ROWS if not r["verification_status"].startswith("VERIFIED"))
-    print(f"Appended {n_total} Phase-5-round-3 (Reviewer c1um) claim rows to {OUT_PATH}")
+    print(f"Appended {n_total} claim rows to {OUT_PATH}")
     print(f"{n_total - n_failed}/{n_total} VERIFIED; {n_failed} FAILED/MISMATCH")
     if n_failed:
         for r in ROWS:

@@ -1,5 +1,5 @@
 """Extends reports/claim_evidence_audit.csv with the validation-split-size claims added to
-Section 13.4 and RESPONSE_TO_REVIEWER_BqRQ.md, Weakness 3(a), after discovering the manuscript had
+Section 13.4 and the response letter, after discovering the manuscript had
 been describing the C1 equal-budget search's validation set incorrectly (as a single representative
 held-out subject) when paper/eval_c1_equal_budget_tuning.py actually implements, and the task's own
 docstring requires, a larger subject-level split (>=20% of source subjects, floor of 2). This

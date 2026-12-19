@@ -1,4 +1,4 @@
-"""TMLR revision round 4, Task A4: feeds identical EEG inputs to (a) the fixed braindecode LaBraM
+"""Feeds identical EEG inputs to (a) the fixed braindecode LaBraM
 this project's pipeline uses, and (b) the official LaBraM repository implementation
 (https://github.com/935963004/LaBraM, cloned to a local temp directory this session) loaded with
 its own released checkpoint (`checkpoints/labram-base.pth`, bundled in that clone), and compares

@@ -1,4 +1,4 @@
-"""Reviewer c1um's requested matched-protocol SPDNet comparisons: paired Wilcoxon, Holm family,
+"""Matched-protocol SPDNet comparisons: paired Wilcoxon, Holm family,
 bootstrap CI, and rank-biserial effect size for matched-protocol SPDNet vs. EEGNetv4, MEKT
 (default), FgMDM, and the nested/full ensemble, on each dataset where the matched-protocol run
 completed; plus matched-protocol SPDNet vs. the original, population-swap-protocol SPDNet, to

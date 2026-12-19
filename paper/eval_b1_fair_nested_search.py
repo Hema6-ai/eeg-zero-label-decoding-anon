@@ -1,4 +1,4 @@
-"""Reviewer BqRQ, Round 9, Task B1: fair nested hyperparameter search for FgMDM and MEKT-lite.
+"""Fair nested hyperparameter search for FgMDM and MEKT-lite.
 
 Task as given (verbatim): "Fair search for FgMDM and nested MEKT hyperparameters (BCI-IV 2a n=9,
 Cho2017 n=52, PhysioNet at the full n if CPU allows, else the fixed 30-subject subset plus the

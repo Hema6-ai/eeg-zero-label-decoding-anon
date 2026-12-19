@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E4: truly nested model selection, replacing the existing nested
+"""Truly nested model selection, replacing the existing nested
 check (paper/eval_mekt_ensemble.py's nested-LOSO validation, Section~\\ref{sec:nestedloso}) which
 chose among only 9 pre-built candidates (the 8 individual (window,estimator) configs already
 selected using all 9 BCI-IV 2a test subjects, plus the one specific 8-member ensemble already

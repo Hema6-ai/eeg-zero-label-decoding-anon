@@ -1,4 +1,4 @@
-"""TMLR revision round 4, Task A4 follow-up: the embedding cross-check
+"""The embedding cross-check
 (`paper/diagnose_labram_embedding_crosscheck.py`) found that braindecode's LaBraM integration adds
 an extra trained convolutional "patcher" layer (`learned_patcher=True`, hardcoded, not exposed on
 `braindecode.models.Labram`'s constructor) that the official architecture does not have at all

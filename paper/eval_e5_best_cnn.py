@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E5 (final piece): "the best E1 CNN" on Cho2017. E1's full sweep
+""""the best E1 CNN" on Cho2017. E1's full sweep
 (paper/run_dl_loso_sweep.py) ran EEGNetv4, ShallowFBCSPNet, and ATCNet on both BCI-IV 2a and
 PhysioNet; only EEGNetv4 held up on BOTH datasets (ShallowFBCSPNet and especially ATCNet lost
 significantly to every classical/DA baseline on PhysioNet -- see reports/revision_r2/

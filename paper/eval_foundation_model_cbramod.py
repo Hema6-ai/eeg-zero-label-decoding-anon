@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E2(c): CBraMod zero-shot comparison, mirroring
+"""CBraMod zero-shot comparison, mirroring
 paper/eval_foundation_model_labram.py's exact protocol (frozen backbone, linear probe per LOSO
 fold, no fine-tuning, strict zero-shot).
 

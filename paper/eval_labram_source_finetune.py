@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task A: LaBraM SOURCE-ONLY fine-tuning. This is a zero-label-legal
+"""LaBraM SOURCE-ONLY fine-tuning. This is a zero-label-legal
 regime distinct from the strict frozen-backbone zero-shot protocol in
 paper/eval_foundation_model_labram.py: the LaBraM backbone itself is fine-tuned (not just a
 linear probe on frozen features), but ONLY on the 8 source subjects' data per LOSO fold --

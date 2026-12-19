@@ -1,4 +1,4 @@
-"""TMLR revision round 4, Task A3: LaBraM source-only fine-tuning, rerun with (a) the Task A1
+"""LaBraM source-only fine-tuning, rerun with (a) the Task A1
 weight-loading fix applied to the frozen starting point, and (b) hyperparameters matching the
 official repository's own fine-tuning recipe as closely as this project's much smaller, 9-subject
 LOSO setting allows (verified against the official repo's own argparse defaults in

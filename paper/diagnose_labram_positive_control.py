@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E2(a): LaBraM positive-control diagnosis. The manuscript reports
+"""LaBraM positive-control diagnosis. The manuscript reports
 LaBraM at exactly chance (25.08% +/- 1.74%, 4-class) under this paper's zero-shot LOSO protocol
 (paper/eval_foundation_model_labram.py). Before reporting that as a finding about the model, this
 script checks for a pipeline bug via 4 controls, per the task:

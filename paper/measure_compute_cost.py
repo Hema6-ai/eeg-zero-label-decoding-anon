@@ -1,4 +1,4 @@
-"""Task B8 (Reviewer BqRQ, Round 9): real, measured per-method compute cost.
+"""Real, measured per-method compute cost.
 
 Single-fold wall-clock timing (not an accuracy result) on one BCI-IV 2a LOSO fold (subject
 config.EVAL_SUBJECTS[0] held out, the rest as source), run once (not seed-averaged, since

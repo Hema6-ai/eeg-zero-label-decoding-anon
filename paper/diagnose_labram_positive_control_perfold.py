@@ -1,4 +1,4 @@
-"""TMLR revision round 4, Task A1 claim-evidence closure: `diagnose_labram_positive_control.py`'s
+"""`diagnose_labram_positive_control.py`'s
 `main()` only ever saved a per-variant SUMMARY (`e2_labram_positive_control.csv`), never the
 per-subject accuracies behind its headline "raw_scale_final" (best) variant -- 28.36% +/- 2.53%,
 the number this round's manuscript cites. `run_variant` already computes per-subject rows

@@ -27,8 +27,8 @@ The Cho2017 source-subject counts for EEGNetv4/classical methods ("up to 51") an
 per-dataset subject availability after any download retries were taken from the existing
 manuscript text and result CSVs (`paper/results/e5_*cho2017*.csv`) rather than re-read from the
 Cho2017-specific training scripts line by line in this pass, since Cho2017 was not part of
-Reviewer c1um's requested comparison (SPDNet matched protocol was not run on Cho2017, per the
-task's own "if EEGNetv4 was run there with the same structure" condition — EEGNetv4 on Cho2017
+the matched-protocol SPDNet comparison (SPDNet matched protocol was not run on Cho2017, per the
+"if EEGNetv4 was run there with the same structure" condition — EEGNetv4 on Cho2017
 uses a 5-seed per-subject average on the full 52-subject population, not a fixed per-fold source
 count in the same sense as the other datasets, so the matched-protocol comparison was scoped to
 BCI-IV 2a and PhysioNet only).

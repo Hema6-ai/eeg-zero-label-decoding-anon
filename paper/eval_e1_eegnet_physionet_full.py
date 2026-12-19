@@ -1,4 +1,4 @@
-"""TMLR revision round 2, item 1 of the Phase-5 follow-up directive: EEGNetv4+EA, trained
+"""EEGNetv4+EA, trained
 source-only LOSO, on ALL AVAILABLE PhysioNet subjects (not the fixed 30-subject subset
 `paper/run_dl_loso_sweep.py` used for the rest of E1) -- the strongest CNN this project has
 tested, at the full scale the rest of the PhysioNet comprehensive comparison uses, directly

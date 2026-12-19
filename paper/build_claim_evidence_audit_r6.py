@@ -1,5 +1,5 @@
-"""Extends reports/claim_evidence_audit.csv with the one new set of numbers introduced by the
-final text-cleanup pass on Reviewer BqRQ's response (no new experiments; this pass only edited
+"""Extends reports/claim_evidence_audit.csv with the one new set of numbers introduced by
+a final text-cleanup pass on the manuscript (no new experiments; this pass only edited
 manuscript/letter text and, for the abstract, computed a paired comparison from already-collected
 per-fold data in the existing B1 fair-nested-search result files). The abstract now reports
 nested-ensemble vs. nested-FgMDM (both from the B1 fair nested search) per population, replacing
@@ -19,7 +19,7 @@ OUT_PATH = "reports/claim_evidence_audit.csv"
 FIELDNAMES = ["claim_id", "manuscript_claim", "section", "result_file", "script", "config",
               "prediction_artifact", "stats_script", "verification_status", "discrepancy_or_limitation"]
 
-SECTION_ABSTRACT = "Abstract, final text-cleanup pass responding to Reviewer BqRQ"
+SECTION_ABSTRACT = "Abstract, final text-cleanup pass"
 
 ROWS = []
 

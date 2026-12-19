@@ -1,4 +1,4 @@
-# Task A1: published LaBraM numbers on BCI Competition IV 2a (4-class motor imagery)
+# Published LaBraM numbers on BCI Competition IV 2a (4-class motor imagery)
 
 Five papers were checked (full text read via arXiv HTML, not abstracts only): the original LaBraM
 paper, CBraMod (explicitly named in the task), EEG-FM-Bench (already cited in this manuscript as
@@ -60,7 +60,7 @@ Evaluates LaBraM on the same dataset, called "BCIC-2a," across four configuratio
   held-out trial counts of 230/58/288 (subjects 1--8) or 221/56/264 (subject 9), an 80/20 split of
   the training session. Preprocessing matches LaBraM's own official convention exactly (0.1--75\,Hz,
   200\,Hz resample, 50\,Hz notch, microvolt scaling) -- the same preprocessing this project already
-  uses for its own official-implementation checks (round 5).
+  uses for its own official-implementation checks (`paper/eval_labram_official.py`).
 - **Reproducibility gap:** epoch window (tmin/tmax) is not stated; nor is how the 80/20 split was
   drawn, which of a stated 26-configuration grid produced the reported row, or the frozen-probe's
   optimizer/schedule. Also a different *kind* of split (within-subject) from the other papers, so
@@ -85,13 +85,14 @@ Every one of the four papers that evaluate LaBraM on BCI-IV 2a leaves out at lea
 essential to an exact reproduction (LaBraM's own learning rate in two cases, the epoch window in
 two cases, exact channel names in all four, and in CBraMod's and EEG-FM-Bench's case, the two
 papers' *own* numbers for the same stated split disagree by about 15 percentage points with each
-other). Given this, Task A2 below does not attempt an exact, literal reproduction of any single
-paper's number (none is fully specified); it instead reproduces the one protocol *element* shared,
-identically, by the two best-specified papers (CBraMod and EEG-FM-Bench) -- the fixed subject
-split (1--5 train / 6--7 validation / 8--9 test) and the 4-second post-cue window -- combined with
-LaBraM's own official fine-tuning recipe (already verified against the official repository in
-round 4/5 of this revision, since neither paper gives a usable LaBraM-specific recipe) and LaBraM's
-own official preprocessing convention (0.1--75\,Hz, 50\,Hz notch, 200\,Hz, microvolt/100 scaling --
+other). Given this, `paper/eval_labram_benchmark_reproduction.py` does not attempt an exact,
+literal reproduction of any single paper's number (none is fully specified); it instead reproduces
+the one protocol *element* shared, identically, by the two best-specified papers (CBraMod and
+EEG-FM-Bench) -- the fixed subject split (1--5 train / 6--7 validation / 8--9 test) and the
+4-second post-cue window -- combined with LaBraM's own official fine-tuning recipe (already
+verified directly against the official repository, since neither paper gives a usable
+LaBraM-specific recipe) and LaBraM's own official preprocessing convention (0.1--75\,Hz, 50\,Hz
+notch, 200\,Hz, microvolt/100 scaling --
 also the convention `zhou2026eegfmaudit` uses, and this project's own official-implementation
 checks already use). This is reported explicitly as a best-effort, partially-specified-protocol
 attempt, not a literal reproduction of any one paper's exact number, with results compared against

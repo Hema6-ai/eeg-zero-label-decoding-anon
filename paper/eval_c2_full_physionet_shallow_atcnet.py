@@ -1,4 +1,4 @@
-"""Reviewer BqRQ, Round 9, Task C2: ShallowFBCSPNet and ATCNet at the full PhysioNet population.
+"""ShallowFBCSPNet and ATCNet at the full PhysioNet population.
 
 Task as given (verbatim): "ShallowFBCSPNet and ATCNet at the full PhysioNet population (3 seeds,
 EA on, default window, tuned configuration from C1). If infeasible, say so and soften every claim

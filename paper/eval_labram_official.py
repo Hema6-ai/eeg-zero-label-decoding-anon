@@ -1,4 +1,4 @@
-"""TMLR revision round 5, Task A: repeats every LaBraM comparison (zero-shot LOSO at narrowband
+"""Repeats every LaBraM comparison (zero-shot LOSO at narrowband
 8-32Hz and official-bandwidth 0.1-75Hz+notch, same-subject positive control, and source-only
 fine-tuning) using the OFFICIAL LaBraM repository's own model code
 (https://github.com/935963004/LaBraM, cloned to a local temp directory, same clone used for the

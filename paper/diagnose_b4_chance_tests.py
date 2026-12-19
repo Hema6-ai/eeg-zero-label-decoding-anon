@@ -1,4 +1,4 @@
-"""Task B4 (Reviewer BqRQ, Round 9): replace every "<30% accuracy" BCI-illiteracy cutoff with a
+"""Replaces every "<30% accuracy" BCI-illiteracy cutoff with a
 one-sided binomial test against the dataset-specific chance level, using each subject's actual
 number of LOSO test trials. No accuracy is re-run here -- this script only recovers the number of
 test trials per subject (by reloading the same data each existing script already loads) and

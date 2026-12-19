@@ -1,4 +1,4 @@
-"""TMLR round-3 revision, Task B4: the manuscript's main cross-family table (Table 2,
+"""The manuscript's main cross-family table (Table 2,
 tab:main-results) shows every classical/domain-adaptation row with Euclidean Alignment already
 applied (EA+CSP+LDA, EA+FgMDM, MEKT-lite -- MEKT is transductive-EA by construction) but never an
 EA-off number for FgMDM or MEKT-lite specifically on BCI-IV 2a (n=9) side by side with EA-on, even

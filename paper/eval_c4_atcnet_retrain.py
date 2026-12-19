@@ -1,4 +1,4 @@
-"""Reviewer BqRQ, Round 9, Task C4: ATCNet underfitting.
+"""ATCNet underfitting.
 
 Task as given (verbatim): "ATCNet underfitting: Table 22 shows training accuracy of 48-51% in two
 of three inspected folds, which contradicts 'not underfitting'. Retrain with the C1 configuration

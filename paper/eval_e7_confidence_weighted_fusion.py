@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E7: reproduce the confidence-weighted fusion refinement (reported
+"""Reproduce the confidence-weighted fusion refinement (reported
 in the manuscript as 52.53%, Section~\\ref{sec:negative}) from its specification, since the
 original implementation was not recovered (disclosed in 3 places in the manuscript as not
 independently reproducible).

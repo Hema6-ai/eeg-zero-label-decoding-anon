@@ -1,4 +1,4 @@
-"""TMLR revision round 4, Task A5: training diagnostics for the LaBraM source-only fine-tuning
+"""Training diagnostics for the LaBraM source-only fine-tuning
 pipeline (`eval_labram_source_finetune_v2.py`), at 3 representative subjects (1, 5, 9 -- spanning
 the low/mid/high end of this paper's existing per-subject accuracy spread) rather than the full
 n=9, per the task's own "or three representative subjects if time-limited" allowance -- this round's

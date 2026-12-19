@@ -1,4 +1,4 @@
-"""Reviewer BqRQ, Round 9, Task C1: equal-budget tuning of the deep baselines.
+"""Equal-budget tuning of the deep baselines.
 
 Task as given (verbatim): "Equal-budget tuning of the deep baselines (EEGNetv4, ShallowFBCSPNet,
 ATCNet, matched SPDNet; Riemannian Transformer v2 if feasible): the same number of random-search

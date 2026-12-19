@@ -1,4 +1,4 @@
-"""TMLR revision round 7, Task A2/A3: isolates which pipeline difference (identified in
+"""Isolates which pipeline difference (identified in
 reports/round7/PIPELINE_DIFFERENCES.md) explains the gap between the fixed-split benchmark result
 (41.98%, Task A2 round 6) and the 9-fold LOSO average (28.50%, round 5) -- NOT training-set size,
 since the fixed split uses fewer training subjects (5) than LOSO (8 per fold) yet scores higher.

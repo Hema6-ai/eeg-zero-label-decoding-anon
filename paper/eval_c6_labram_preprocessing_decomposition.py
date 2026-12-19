@@ -1,4 +1,4 @@
-"""TMLR Round 9, Reviewer BqRQ, Task C6: LaBraM preprocessing decomposition.
+"""LaBraM preprocessing decomposition.
 
 Verbatim task: "LaBraM preprocessing decomposition: full-backbone fine-tuning, official code,
 3 seeds, LOSO n=9, one factor at a time from the narrowband convention: scale (z-score vs
@@ -134,7 +134,7 @@ def run_probe(cell_name="scale_only", seed=42, held_out=1, device=None):
     """Times exactly one fine-tune fold for one cell/seed and prints a clearly-labeled,
     non-reported number -- run this FIRST on real Kaggle GPU hardware before committing to the
     full 3-cell x 3-seed x 9-fold budget (27 folds/cell); this repo has no local GPU to
-    pre-measure this cost the way other Round-9 reductions were pre-measured on CPU."""
+    pre-measure this cost the way other compute-budget reductions in this project were pre-measured on CPU."""
     device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     used_channels, _ = get_labram_channels()
     input_chans = get_input_chans(used_channels)
@@ -199,7 +199,7 @@ def run_config(cell_name, seeds=None, device=None):
 
 def analyze():
     """Combines the 2 existing endpoints + 3 new single-factor cells into one 5-point table,
-    averaging each subject's 3 seeds first (matching B6's TOST methodology this round), then
+    averaging each subject's 3 seeds first (matching the TOST equivalence-test methodology used elsewhere in this project), then
     Holm-corrected paired Wilcoxon of each single-factor cell vs. the narrowband baseline to see
     which factor's flip moves accuracy/kappa significantly."""
     from scipy.stats import wilcoxon

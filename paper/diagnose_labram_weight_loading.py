@@ -17,8 +17,7 @@ an artifact of a broken or partial weight load rather than a genuine property of
    objective (masked-patch reconstruction against a VQ-NSP codebook) -- that head lives only in
    the official repository's own pretraining code (github.com/935963004/LaBraM), not in the
    downstream encoder braindecode ports. A literal "masked-token prediction loss, pretrained vs.
-   random init" therefore is not computable from this integration alone; see
-   reports/round3/A3_official_repo_crosscheck.md for an attempt to use the official repo directly.
+   random init" therefore is not computable from this integration alone.
    As the best available substitute using only the braindecode integration, this script compares
    PRETRAINED vs. RANDOMLY-INITIALIZED (same architecture, no checkpoint loaded) frozen encoders on
    the identical in-distribution (same-subject train/test, no cross-subject transfer) linear-probe

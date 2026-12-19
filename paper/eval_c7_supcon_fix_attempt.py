@@ -1,15 +1,14 @@
-"""Round 9, Reviewer BqRQ, Task C7: one time-boxed fix attempt for SupCon's representation
+"""One time-boxed fix attempt for SupCon's representation
 collapse (Section~\\ref{sec:family1} of the manuscript: "mean pairwise cosine similarity -> 1
 within roughly 10-15 gradient steps, loss converging to the theoretical collapse floor
 ln(2B-1), regardless of learning rate, temperature, or projection-head configuration"; a
 per-sample-augmentation fix and a SimCLR-style unsupervised variant were also tried and both
 still collapsed).
 
-BEFORE writing this script, a CPU-only diagnostic grid (not a reported result; see
-reports/round9/C7_SUPCON_FIX_PLAN.md) extended that already-ruled-out list using the exact
-architecture/loss/optimizer code from this repo, on both synthetic noise (so any residual
-real-EEG-specific explanation is excluded) and the two "standard recipe" levers Task C7 names
-that the manuscript had not yet reported testing:
+BEFORE writing this script, a CPU-only diagnostic grid (not a reported result) extended that
+already-ruled-out list using the exact architecture/loss/optimizer code from this repo, on both
+synthetic noise (so any residual real-EEG-specific explanation is excluded) and two further
+"standard recipe" levers the manuscript had not yet reported testing:
 
   * batch size 16->256 (holding lr/temperature/augmentation fixed): collapse is NOT prevented by
     a larger negative pool -- if anything it is slightly WORSE/faster at larger batch
@@ -29,7 +28,7 @@ that the manuscript had not yet reported testing:
     -- NOT observed (bias norm 0.40 vs. mean per-sample pre-norm vector norm 2.49, cosine of a
     sample to the bias direction only ~0.18 at init).
 
-Every standard-recipe lever named in Task C7's text (temperature, projection head: already ruled
+Every standard-recipe lever considered here (temperature, projection head: already ruled
 out per the manuscript; batch size, optimizer: ruled out above) and two plausible
 architecture-level mechanisms are now ruled out, all by direct measurement, not assumption. The
 one remaining, genuinely untested possibility -- raised in C7_SUPCON_FIX_PLAN.md -- is that the

@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E6: strict inductive vs. transductive target-data access.
+"""Strict inductive vs. transductive target-data access.
 
 Directly answers reviewer Suggestion 1 ("clarify strict zero-shot decoding vs. transductive
 adaptation using unlabeled target-subject data") with a quantitative comparison, rather than only

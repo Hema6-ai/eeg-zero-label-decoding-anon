@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up item 1: the manuscript's alignment claim ("EA
+"""The manuscript's alignment claim ("EA
 helps") is tested directly only for FgMDM/MEKT on BCI-IV 2a and for EEGNetv4 on BCI-IV
 2a/PhysioNet30 (paper/stats_eegnet_comprehensive.py). It was never tested with EA OFF for
 FgMDM/MEKT on the full PhysioNet population or on Cho2017 -- this script closes that gap so the

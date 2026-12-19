@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up item 3/task F(ii): the manuscript's
+"""The manuscript's
 `tab:pairedstats` reports FgMDM -> ensemble (+4.94pp, p=0.0039) using the non-nested,
 in-sample-selected 52.39% ensemble. This recomputes that exact comparison using the honestly
 nested ensemble instead (paper/eval_e4_nested_selection.py's `ensemble_nested_accuracy`, which

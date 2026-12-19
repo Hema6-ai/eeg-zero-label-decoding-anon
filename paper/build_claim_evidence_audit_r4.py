@@ -1,9 +1,9 @@
-"""Extends reports/claim_evidence_audit.csv with every quantitative claim added for Reviewer
-BqRQ's requested experiments (TMLR revision round 9: B1 fair nested search, B2 ensemble-gain
+"""Extends reports/claim_evidence_audit.csv with every quantitative claim added by this batch of experiments
+(B1 fair nested search, B2 ensemble-gain
 ablation, B3 representation-quality controls, B4 binomial chance tests, B5/B5b cross-dataset
 kappa and population-size account, B6 LaBraM TOST equivalence test, B8 compute cost). Appends to
 the existing CSV rather than replacing it. Every row's numbers are read directly from the
-paper/results/*.csv files produced this round, not typed by hand. B7 (published literature
+paper/results/*.csv files, not typed by hand. B7 (published literature
 numbers) is recorded as EXTERNAL_SOURCE rather than VERIFIED/MISMATCH, since those numbers come
 from other papers, not from a script in this repository.
 
@@ -21,12 +21,12 @@ OUT_PATH = "reports/claim_evidence_audit.csv"
 FIELDNAMES = ["claim_id", "manuscript_claim", "section", "result_file", "script", "config",
               "prediction_artifact", "stats_script", "verification_status", "discrepancy_or_limitation"]
 
-SECTION_B1B2 = "Section (\"Does ensembling itself help, once configurations are fairly tuned?\"), response to Reviewer BqRQ"
-SECTION_B3 = "Section 7 (\"Isolating representation quality from the transfer mechanism\"), response to Reviewer BqRQ"
-SECTION_B4B5 = "Section (\"Cross-dataset generalization\"), response to Reviewer BqRQ"
-SECTION_B6 = "Section 13.4 (LaBraM full-backbone fine-tune vs. EEGNetv4+EA), response to Reviewer BqRQ"
-SECTION_B7 = "Appendix (\"Comparison to published leave-one-subject-out numbers\"), response to Reviewer BqRQ"
-SECTION_B8 = "Appendix (\"Compute and training cost\"), response to Reviewer BqRQ"
+SECTION_B1B2 = "Section (\"Does ensembling itself help, once configurations are fairly tuned?\")"
+SECTION_B3 = "Section 7 (\"Isolating representation quality from the transfer mechanism\")"
+SECTION_B4B5 = "Section (\"Cross-dataset generalization\")"
+SECTION_B6 = "Section 13.4 (LaBraM full-backbone fine-tune vs. EEGNetv4+EA)"
+SECTION_B7 = "Appendix (\"Comparison to published leave-one-subject-out numbers\")"
+SECTION_B8 = "Appendix (\"Compute and training cost\")"
 
 ROWS = []
 
@@ -270,13 +270,13 @@ for claim_id, text in B7_CLAIMS:
         "claim_id": f"b7_{claim_id}",
         "manuscript_claim": text,
         "section": SECTION_B7,
-        "result_file": "N/A (external publication, verified against primary source text this round)",
+        "result_file": "N/A (external publication, verified against primary source text directly)",
         "script": "",
         "config": "",
         "prediction_artifact": "",
         "stats_script": "",
         "verification_status": "EXTERNAL_SOURCE",
-        "discrepancy_or_limitation": "number from another paper's own text/table, independently fetched and read in full this round; not reproducible from this repository's own scripts.",
+        "discrepancy_or_limitation": "number from another paper's own text/table, independently fetched and read in full; not reproducible from this repository's own scripts.",
     })
 
 
@@ -290,7 +290,7 @@ def main():
         writer.writerows(ROWS)
     n_total = len(ROWS)
     n_failed = sum(1 for r in ROWS if r["verification_status"] in ("MISMATCH", "ROW_NOT_FOUND", "FAIL"))
-    print(f"Appended {n_total} Round-9 (Reviewer BqRQ) claim rows to {OUT_PATH}")
+    print(f"Appended {n_total} claim rows to {OUT_PATH}")
     print(f"{n_total - n_failed}/{n_total} not-failed; {n_failed} MISMATCH/FAIL")
     for r in ROWS:
         if r["verification_status"] in ("MISMATCH", "ROW_NOT_FOUND", "FAIL"):

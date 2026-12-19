@@ -1,4 +1,4 @@
-"""TMLR revision round 6, Task A2: best-effort reproduction of published LaBraM-on-BCI-IV-2a
+"""Best-effort reproduction of published LaBraM-on-BCI-IV-2a
 numbers (CBraMod, arXiv 2412.07236; EEG-FM-Bench, arXiv 2508.17742), under the one protocol
 element both papers specify identically -- a fixed subject split (1-5 train, 6-7 validation,
 8-9 test, "subject-independent", not LOSO) and a 4-second post-cue window -- using the OFFICIAL
@@ -19,8 +19,8 @@ Window: 4s post-cue (tmin=0, tmax=4 under this project's existing moabb/BNCI2014
 both papers describe a "4-second" window without giving the exact tmin/tmax reference point, so
 this is the standard cue-relative convention nearly universal in BCI-IV-2a deep-learning papers,
 disclosed as an assumption).
-Recipe: the official LaBraM fine-tuning recipe already verified against the official repository in
-round 4/5 (AdamW, lr=5e-4, layer-wise decay 0.9, label smoothing 0.1, warmup 5 epochs, max 30
+Recipe: the official LaBraM fine-tuning recipe already verified directly against the official
+repository (AdamW, lr=5e-4, layer-wise decay 0.9, label smoothing 0.1, warmup 5 epochs, max 30
 epochs, batch 64), full backbone trainable (matching both papers' "fully fine-tuned" headline
 configuration), early-stopped on the validation subjects {6,7} the split itself specifies.
 

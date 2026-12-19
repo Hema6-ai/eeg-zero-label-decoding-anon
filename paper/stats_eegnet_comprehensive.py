@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task D (+ F.ii): comprehensive, Holm-corrected statistical comparison
+"""Comprehensive, Holm-corrected statistical comparison
 of EEGNetv4 against every relevant baseline, on both datasets, with the EXACT variant identified
 (no ambiguity about which of the 4 ea/window cells or how many seeds/subjects).
 

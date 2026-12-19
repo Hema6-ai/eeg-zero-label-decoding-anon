@@ -76,7 +76,7 @@ CLAIMS = [
      "a7_labram_positive_control_benchmark_preproc.csv", 29.75, 3.94, 0.0633, 9),
     ("BCI-IV 2a SPDNet (lwf, factorial baseline)", "zero_shot_spdnet.csv", 44.12, 12.21, 0.255, 9),
     ("BCI-IV 2a SPDNet (corr, factorial check)", "zero_shot_spdnet_corrcov.csv", 45.79, 14.33, 0.277, 9),
-    # Reviewer c1um's matched-protocol SPDNet fairness check (Section 13.3).
+    # The matched-protocol SPDNet fairness check (Section 13.3).
     ("Matched-protocol SPDNet BCI-IV 2a (seed 42)",
      "e1_dlloso_spdnet_matched_ea_default_seed42_bci2a.csv", 45.64, 12.96, None, 9),
     ("Matched-protocol SPDNet PhysioNet30 (seed 42)",

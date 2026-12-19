@@ -1,4 +1,4 @@
-"""TMLR revision round 3, Reviewer c1um's requested fairness check: SPDNet trained end-to-end,
+"""SPDNet trained end-to-end,
 supervised, from scratch, on source subjects only, under the EXACT same LOSO fold structure,
 subject lists, seeds, EA on/off, and window sweep as paper/run_dl_loso_sweep.py's EEGNetv4 runs
 (and paper/eval_e1_eegnet_physionet_full.py for the full-PhysioNet cell) -- not the population-

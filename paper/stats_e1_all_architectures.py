@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up: extends paper/stats_eegnet_comprehensive.py's
+"""Extends paper/stats_eegnet_comprehensive.py's
 methodology to ShallowFBCSPNet and ATCNet (E1's other two architectures), on both datasets,
 against the same baseline family (EA+FgMDM, MEKT-default, SPDNet, and -- where available -- the
 E4 nested-selected ensemble). stats_eegnet_comprehensive.py already covers EEGNetv4; this script

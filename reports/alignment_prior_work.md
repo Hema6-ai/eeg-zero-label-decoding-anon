@@ -1,10 +1,9 @@
-# Task C3: Euclidean Alignment prior-work verification (round 4)
+# Euclidean Alignment prior-work verification
 
-Round-3's version of this document (`reports/round3/EA_PRIOR_WORK.md`) could not independently
-re-verify He & Wu (2020) from primary text (PDF extraction failed locally that round). This round,
-both papers were fetched and read directly (arXiv HTML/text, not inferred from memory or secondary
-citations), and every claim below is a verbatim quote with its source location. Anything not
-directly quotable below is marked NOT FOUND rather than inferred.
+Checks what this paper's Euclidean Alignment (EA) findings add beyond the existing literature,
+against the primary sources directly (arXiv HTML/text, not inferred from memory or secondary
+citations); every claim below is a verbatim quote with its source location, and anything not
+directly quotable is marked NOT FOUND rather than inferred.
 
 ## Junqueira, Aristimunha, Chevallier, de Camargo (2024), arXiv:2401.10746v4,
 ## "A Systematic Evaluation of Euclidean Alignment with Deep Learning for EEG Decoding"
@@ -43,9 +42,9 @@ any such number as a hard citation).
 6. **He & Wu (2020) citation inside this paper:** the Discussion attributes a specific finding to
    He & Wu: *"[He and Wu [16]] evaluated the pseudo-online scenarios for the LDA algorithm and
    showed that 12% of the target data is sufficient for a good estimation."* This is Junqueira et
-   al.'s own characterization of He & Wu (2020), not something this round verified directly in He &
-   Wu's own text (see next section) -- cited here as Junqueira et al.'s claim about that paper, not
-   independently confirmed.
+   al.'s own characterization of He & Wu (2020), not something independently verified directly in
+   He & Wu's own text (see next section) -- cited here as Junqueira et al.'s claim about that
+   paper, not independently confirmed.
 
 ## He & Wu (2020), arXiv:1808.05464v2 (TBME 67(2):399-410, DOI 10.1109/TBME.2019.2913914)
 
@@ -104,5 +103,5 @@ above:
   more specific is asserted about that paper in the manuscript.
 
 No change to `tmlr_2026.tex` was needed: every claim already in Section 13.6 about these two prior
-works is independently verified above, word-for-word, against the primary sources this round. No
-"12%" or any other unverified He & Wu (2020) statistic appears anywhere in the manuscript text.
+works is independently verified above, word-for-word, against the primary sources. No "12%" or
+any other unverified He & Wu (2020) statistic appears anywhere in the manuscript text.

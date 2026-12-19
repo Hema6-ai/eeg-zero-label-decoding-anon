@@ -1,6 +1,6 @@
-"""Round 9 Task C5 (reviewer BqRQ), feeds T3's "representation quality is the bottleneck" claim.
+"""Ablates input scaling conventions; feeds the "representation quality is the bottleneck" claim.
 
-Verbatim task: "Input conventions (for T3): ablate per-trial per-channel z-scoring. For MAE-only:
+Task as given (verbatim): "Input conventions: ablate per-trial per-channel z-scoring. For MAE-only:
 re-pretrain with (i) per-trial z-score, (ii) a global per-dataset scale that preserves channel
 power, and (iii) the raw/100 scaling LaBraM expects; probe in-distribution and cross-subject. For
 EEGNetv4: the same three scalings plus the band 8-32 Hz vs 4-40 Hz. Report results and scope the
@@ -32,29 +32,29 @@ Three input-scaling conventions (holding this project's own channel montage/wind
                              amplitude ~4, std ~5 in an 8-32Hz-filtered trial), so no further unit
                              conversion is needed beyond the /100. This script does NOT rebuild
                              LaBraM's full official preprocessing (0.1-75Hz+notch+200Hz -- already
-                             investigated separately for Task B6/T5); it isolates only the SCALING
-                             step, holding this project's own band/window fixed, per C5's literal
-                             wording ("the raw/100 scaling LaBraM expects"), not LaBraM's complete
-                             preprocessing pipeline.
+                             investigated separately, see `paper/eval_labram_factorial.py`); it
+                             isolates only the SCALING step, holding this project's own band/window
+                             fixed, per the task's literal wording ("the raw/100 scaling LaBraM
+                             expects"), not LaBraM's complete preprocessing pipeline.
 
 DISCLOSED COMPUTE-BUDGET REDUCTIONS (GPU-hours are a limited, shared Kaggle quota across this
-round's C1-C7 tasks; see reports/round9/C5_INPUT_CONVENTIONS_PLAN.md for the full accounting):
+project's concurrent experiments):
   1. MAE re-pretraining uses the existing 30-subject PhysioNet subset (paper/run_dl_loso_sweep.py's
      PHYSIONET_SUBSET_SEED=42 / PHYSIONET_SUBSET_SIZE=30 precedent, already used throughout this
-     project's Round 9 Group 2 CPU work) instead of the full 109-subject population, for all three
+     project's CPU-based work) instead of the full 109-subject population, for all three
      scalings -- re-pretraining three full-size MAE encoders from scratch was judged infeasible
-     within a GPU budget shared with C1-C4/C6/C7's concurrent needs this round. Scoped to the
-     "mae_only" variant only (not "mae_grl"), matching T3's own already-established scoping to
-     "the MAE recipes tested (one small, untuned MAE configuration...)".
+     within a shared GPU budget. Scoped to the "mae_only" variant only (not "mae_grl"), matching
+     this project's own already-established scoping to "the MAE recipes tested (one small,
+     untuned MAE configuration...)".
   2. EEGNetv4's scaling x band ablation (3 scalings x 2 bands = 6 cells) is scoped to BCI-IV 2a
      (n=9) only, not also Cho2017/full PhysioNet -- consistent with this project's precedent of
-     using the smaller, faster n=9 population for first-pass diagnostics (e.g. Task B1's MEKT grid
-     feasibility probe ran on BCI-IV 2a first).
+     using the smaller, faster n=9 population for first-pass diagnostics (e.g. the MEKT grid
+     feasibility probe in `paper/eval_b1_fair_nested_search.py` ran on BCI-IV 2a first).
   3. Both MAE probes reuse this project's EXISTING probe protocols unchanged -- just re-run against
      each scaling's own checkpoint -- so no new probe methodology is introduced: cross-subject
      mirrors paper/eval_zero_shot.py's exact LOSO train/eval split; in-distribution mirrors
-     paper/diagnose_in_distribution_probe.py's exact same-subject train/test split. This keeps C5
-     directly comparable to Task B3's probes from Group 2.
+     paper/diagnose_in_distribution_probe.py's exact same-subject train/test split. This keeps
+     this script's probes directly comparable to `paper/diagnose_b3_representation_probes.py`'s.
 
 Entry points:
     python -m paper.c5_input_scalings --task mae_pretrain --scaling zscore_per_trial

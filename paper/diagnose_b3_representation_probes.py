@@ -1,5 +1,5 @@
-"""Task B3 (Reviewer BqRQ, Round 9): unsupervised handcrafted probes and controls for the
-"representation quality is the bottleneck" claim (Task T3). Compares, under the SAME linear-probe
+"""Unsupervised handcrafted probes and controls for the
+"representation quality is the bottleneck" claim. Compares, under the SAME linear-probe
 classifier (LogisticRegression, max_iter=1000) and the SAME two protocols already used elsewhere
 in this paper -- in-distribution (per-subject train/test, no cross-subject transfer) and
 cross-subject (LOSO zero-shot: fit on the 8 source subjects, evaluate on the held-out subject) --

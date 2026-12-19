@@ -1,6 +1,5 @@
 """Regenerates figures/pipeline_overview.png to match Algorithm 1 after the reduced
-nested search A/B terminology and Cho2017 third population were introduced (TMLR
-revision round 9, reconciling the professor's highlighted-edits pass)."""
+nested search A/B terminology and Cho2017 third population were introduced."""
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.lines import Line2D

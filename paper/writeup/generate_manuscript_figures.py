@@ -279,7 +279,7 @@ print(" - physionet_statistical_tests_forest.png")
 print(" - statistical_tests_forest.png")
 
 # ---------------------------------------------------------------------------
-# Figure: target-data access budget (TMLR round 3, Task D2) -- how much of EA's
+# Figure: target-data access budget -- how much of EA's
 # benefit is captured with how little of the held-out subject's own unlabeled data
 # ---------------------------------------------------------------------------
 budget_labels = ["None\n(0 trials)", "Online-causal\nEA (streaming)", "Partial EA\n(first 8)",

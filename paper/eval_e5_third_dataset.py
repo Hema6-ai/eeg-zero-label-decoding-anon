@@ -1,4 +1,4 @@
-"""TMLR revision round 2, task E5 (should-do): a third MOABB motor-imagery dataset beyond
+"""A third MOABB motor-imagery dataset beyond
 BCI-IV 2a and PhysioNet, to check whether this paper's central comparison generalizes to a THIRD
 independent subject population. Uses Cho2017 (52 subjects, 2-class left/right-hand MI, verified
 this session to load cleanly under this project's exact canonical pipeline -- 22-channel montage,

@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up item 1(c): paired Wilcoxon (Holm within family),
+"""Paired Wilcoxon (Holm within family),
 bootstrap CI, and effect size for the EA on/off ablation (paper/eval_e9_alignment_ablation.py)
 on FgMDM and MEKT-default, full PhysioNet population and Cho2017.
 

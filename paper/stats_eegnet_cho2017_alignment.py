@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up item 1(b)/(c): EEGNetv4 EA on/off on Cho2017,
+"""EEGNetv4 EA on/off on Cho2017,
 per-subject seed-averaged accuracy, paired Wilcoxon -- completes the alignment-effect picture for
 EEGNetv4 across all three datasets (BCI-2a, PhysioNet30, and now Cho2017).
 

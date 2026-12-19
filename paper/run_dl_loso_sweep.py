@@ -1,5 +1,5 @@
-"""TMLR revision round 2, task E1: supervised cross-subject deep-learning baselines, filling the
-"limited DL architecture selection" hole the reviewer flagged. Trains EEGNetv4, ShallowFBCSPNet,
+"""Supervised cross-subject deep-learning baselines, filling the
+"limited DL architecture selection" gap. Trains EEGNetv4, ShallowFBCSPNet,
 and ATCNet (braindecode) from scratch on SOURCE SUBJECTS ONLY, LOSO, zero target data -- a
 genuinely different regime from every other Family 1/2 method in this paper, which pretrains
 self-supervised/contrastive on an upstream corpus and only fits a linear/MLP head zero-shot. These
@@ -55,8 +55,8 @@ from paper.stats_analysis import paired_comparison_from_dicts, holm_bonferroni, 
 RESULTS_DIR = config.RESULTS_DIR
 SEEDS = [42, 0, 123, 21, 7]
 WINDOWS = {"default": (0.0, 3.0), "alt": (0.3, 2.5)}
-# TMLR revision round 7, Task A4: a 4-second post-cue window matching the LaBraM benchmark-
-# protocol reproduction's window (reports/round7), so a LaBraM-vs-EEGNetv4+EA comparison under
+# A 4-second post-cue window matching the LaBraM benchmark-protocol reproduction's window
+# (reports/preprocessing_pipeline_differences.md), so a LaBraM-vs-EEGNetv4+EA comparison under
 # that window uses matched preprocessing on the window dimension specifically. EEGNetv4+EA
 # otherwise keeps this project's own canonical band/channels/sampling rate (paper/data.py),
 # since LaBraM's own 0.1-75Hz/200Hz/notch convention is specific to that one checkpoint, not a

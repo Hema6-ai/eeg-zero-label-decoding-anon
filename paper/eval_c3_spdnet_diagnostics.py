@@ -1,4 +1,4 @@
-"""Reviewer BqRQ, Round 9, Task C3: the matched-protocol SPDNet anomaly.
+"""The matched-protocol SPDNet anomaly.
 
 Task as given (verbatim): "SPDNet anomaly (matched-protocol SPDNet 2.22pp below the
 9-subject-pretrained SPDNet at n=109): report matched SPDNet's train, validation and test

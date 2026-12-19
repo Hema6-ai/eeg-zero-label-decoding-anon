@@ -1,4 +1,4 @@
-"""TMLR revision round 4, Task A2: rebuilds the LaBraM input using the official repository's own
+"""Rebuilds the LaBraM input using the official repository's own
 preprocessing instead of this project's inherited MOABB default, and reruns the frozen zero-shot
 LOSO probe and the same-subject positive control at the full n=9, compared against the existing
 8-32Hz input by a paired test.

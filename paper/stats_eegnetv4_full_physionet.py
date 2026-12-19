@@ -1,4 +1,4 @@
-"""TMLR revision round 2, Phase-5 follow-up item 1: EEGNetv4+EA on the FULL PhysioNet population
+"""EEGNetv4+EA on the FULL PhysioNet population
 (paper/eval_e1_eegnet_physionet_full.py, n=109, 3 seeds) vs. the full 8-member ensemble
 (physionet_full_pipeline_109.csv) -- the comparison paper/eval_e1_eegnet_physionet_full.py itself
 did not run (it only compared against FgMDM/MEKT individually and the physionet30-subset nested
