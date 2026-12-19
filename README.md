@@ -151,17 +151,20 @@ MOABB-downloaded — see **Datasets** above).
 ## Setup
 
 ```bash
-pip install torch numpy scipy scikit-learn moabb mne pyriemann matplotlib seaborn braindecode huggingface_hub pandas einops
+pip install -r requirements.txt
 ```
 
-(Exact pinned versions were not preserved from the original run; any reasonably recent release of
-each package should reproduce the reported results within the reported variance. Pretraining and
-the supervised-architecture training in Family 4 ran on a single Kaggle GPU; all classical and
-domain-adaptation methods, including both headline ensemble numbers, run on CPU only.)
+`requirements.txt` pins the exact versions (Python 3.10) that this repository's CPU-side
+verification scripts (`paper/verify_all_claims.py`, the `build_claim_evidence_audit*.py` chain,
+and the classical/domain-adaptation `eval_*.py` scripts) were confirmed to run against, including
+`timm` for the official-LaBraM-implementation scripts below. Pretraining and the
+supervised-architecture training in Family 4 ran on a single Kaggle GPU, under Kaggle's own
+managed environment rather than this pin set; all classical and domain-adaptation methods,
+including both headline ensemble numbers, run on CPU only.
 
 **Official LaBraM implementation scripts** (`eval_labram_official.py`, `eval_labram_factorial.py`,
 `eval_labram_benchmark_reproduction.py`, `diagnose_labram_embedding_crosscheck.py`) additionally
-require: `pip install timm`, a local clone of the official LaBraM repository
+require a local clone of the official LaBraM repository
 (https://github.com/935963004/LaBraM) with its own released checkpoint
 (`checkpoints/labram-base.pth`, obtained per that repository's own instructions), and the
 `LABRAM_OFFICIAL_REPO` environment variable set to that clone's path (defaults to

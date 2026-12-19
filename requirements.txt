@@ -1,0 +1,23 @@
+# Pinned to the versions this repository's CPU-side verification scripts
+# (paper/verify_all_claims.py, the build_claim_evidence_audit*.py chain, and the
+# classical/domain-adaptation eval_*.py scripts) were confirmed to run against, under
+# Python 3.10. GPU-side scripts (deep-learning training/fine-tuning) ran on Kaggle's own
+# managed environment, not this one, and are not re-verified against this exact pin set.
+torch==2.12.1
+numpy==2.2.6
+scipy==1.13.0
+scikit-learn==1.7.2
+moabb==1.5.0
+mne==1.12.1
+pyriemann==0.12
+matplotlib==3.10.9
+seaborn==0.13.2
+braindecode==1.2.0
+huggingface_hub==0.36.2
+pandas==2.3.3
+einops==0.8.2
+
+# Only required by the official-LaBraM-implementation scripts (eval_labram_official.py,
+# eval_labram_factorial.py, eval_labram_benchmark_reproduction.py,
+# diagnose_labram_embedding_crosscheck.py) -- see README's Setup section.
+timm==1.0.26
