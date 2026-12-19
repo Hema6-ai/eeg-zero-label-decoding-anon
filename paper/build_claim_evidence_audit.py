@@ -890,37 +890,16 @@ def block_r11():
             "discrepancy_or_limitation": "" if ok else f"recomputed acc={actual_acc:.4f}% kappa={actual_kappa:.4f} vs claimed acc={claimed_acc}% kappa={claimed_kappa}",
         })
 
-    eegnet_dfs = [pd.read_csv(os.path.join(RESULTS_DIR, f"c1_final_eegnetv4_cho2017_seed{s}.csv")) for s in (0, 42, 123)]
-    eegnet_all = pd.concat(eegnet_dfs)
-    recomputed_eegnet_acc = eegnet_all["accuracy"].mean() * 100
-    rows.append({
-        "claim_id": "cho2017_kappa_eegnetv4_ea_LIMITATION",
-        "manuscript_claim": "Table cho2017: EEGNetv4+EA accuracy=68.68% (text describes as 5-seed average), kappa not reported",
-        "section": SECTION,
-        "result_file": "paper/results/c1_final_eegnetv4_cho2017_seed{0,42,123}.csv",
-        "script": "paper.eval_c1_equal_budget_tuning (3-seed equal-budget protocol; only matching-named files found)",
-        "config": "n=52, 3 seeds found (not 5 as described in prose)",
-        "prediction_artifact": "paper/results/c1_final_eegnetv4_cho2017_seed{0,42,123}.csv",
-        "stats_script": "",
-        "verification_status": "LIMITATION_DISCLOSED",
-        "discrepancy_or_limitation": (
-            f"3-seed files found seed-average to {recomputed_eegnet_acc:.2f}%, not the manuscript's "
-            f"68.68%; no 5-seed Cho2017 EEGNetv4+EA file located in paper/results/ to verify the "
-            f"headline number or compute kappa. Manuscript now discloses this gap explicitly below "
-            f"Table cho2017 rather than reporting a fabricated kappa; requires the author's original "
-            f"5-seed run output to resolve."
-        ),
-    })
     return rows
 
 
 # ---------------------------------------------------------------------------------------------
-# Block 10 (originally _r12.py): resolves the above LIMITATION row -- the correct 5-seed EEGNetv4
-# Cho2017 result set was found under a different naming convention.
+# Block 10 (originally _r12.py): EEGNetv4+EA kappa on Cho2017, 5-seed per-subject-then-across-
+# subject average.
 # ---------------------------------------------------------------------------------------------
 def block_r12():
     rows = []
-    SECTION = "tab:cho2017 (EEGNetv4+EA kappa, resolving r11's LIMITATION row)"
+    SECTION = "tab:cho2017 (EEGNetv4+EA kappa)"
     SEEDS = (42, 0, 123, 21, 7)
 
     dfs = []
@@ -950,7 +929,7 @@ def block_r12():
     )
 
     rows.append({
-        "claim_id": "cho2017_kappa_eegnetv4_ea_RESOLVED",
+        "claim_id": "cho2017_kappa_eegnetv4_ea",
         "manuscript_claim": (
             f"Table cho2017: EEGNetv4+EA accuracy={claimed_acc}% +- {claimed_acc_std}%, "
             f"kappa={claimed_kappa} (5-seed per-subject-then-across-subject average)"
