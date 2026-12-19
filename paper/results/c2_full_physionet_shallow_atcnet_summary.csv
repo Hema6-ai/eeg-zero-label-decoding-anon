@@ -1,0 +1,3 @@
+arch,dataset,n_subjects,seed42_accuracy,mean_accuracy_across_seeds,std_accuracy_across_seeds,n_seeds
+shallowfbcspnet,physionet_full,109,0.4942954302066084,0.49884820752231623,0.0032249351751640182,3
+atcnet,physionet_full,109,0.4999766876124488,0.4945098463077329,0.0038869683922997476,3

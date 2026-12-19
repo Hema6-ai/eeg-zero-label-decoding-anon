@@ -1,0 +1,5 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+zero-shot (benchmark) vs EEGNetv4+EA(4s),9,-17.86265432098765,-24.832979681069958,-11.149691358024691,3.508142488753385,0.00390625,-1.0,0,9,True
+positive control (benchmark) vs EEGNetv4+EA(4s),9,-16.473765432098766,-23.257458847736626,-10.339345421810735,3.3180421347201077,0.00390625,-1.0,0,9,True
+fine-tune full-backbone (benchmark) vs EEGNetv4+EA(4s),9,-2.0511831275720165,-9.574331275720164,5.4526748971193415,3.827412161965491,0.5703125,-0.1111111111111111,4,5,False
+fine-tune last-2 (benchmark) vs EEGNetv4+EA(4s),9,-14.88554526748971,-22.472993827160494,-7.812500000000002,3.7560049499916413,0.00390625,-1.0,0,9,True

@@ -1,0 +1,5 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+zero-shot: narrowband vs benchmark preproc,9,1.42746913580247,-0.01929012345678944,2.565586419753087,0.6720359841323665,0.1640625,0.5555555555555556,7,2,False
+positive control: narrowband vs benchmark preproc,9,1.5419764230904952e-15,-1.6203703703703696,1.6589506172839514,0.8408521966996634,1.0,0.1111111111111111,5,4,False
+fine-tune full-backbone: narrowband vs benchmark preproc,9,15.66358024691358,12.78935185185185,18.859471450617246,1.5621287280923415,0.00390625,1.0,9,0,True
+fine-tune last-2: narrowband vs benchmark preproc,9,4.629629629629631,3.317901234567902,5.915637860082308,0.6689032090617826,0.00390625,1.0,9,0,True

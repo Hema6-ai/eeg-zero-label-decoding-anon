@@ -1,0 +1,106 @@
+{
+  "step1_qknorm_fix": {
+    "comparison": "LaBraM in-distribution probe: buggy -> qk_norm/layer-scale fixed",
+    "n_subjects": 9,
+    "mean_diff_pp": 1.9290123456790111,
+    "ci_lo_pp": -1.5419764230904952e-15,
+    "ci_hi_pp": 3.7037037037037015,
+    "bootstrap_se_pp": 0.952993307323168,
+    "wilcoxon_p": 0.09765625,
+    "rank_biserial": 0.3333333333333333,
+    "n_improved": 6,
+    "n_worse": 3
+  },
+  "step2_zeroshot_main": {
+    "variant": "labram_zeroshot_linear_probe",
+    "n_subjects": 9,
+    "n_chans_used": 20,
+    "dropped_channels": "P2,POz",
+    "accuracy_mean": 0.25983796296296297,
+    "accuracy_std": 0.021482304621840954,
+    "kappa_mean": 0.013117283950617275,
+    "kappa_std": 0.028643072829121263
+  },
+  "step3_positive_control": [
+    {
+      "variant": "zscore_final",
+      "accuracy_mean": 0.2827932098765432,
+      "accuracy_std": 0.02226986063219415,
+      "kappa_mean": 0.04372427983539094,
+      "kappa_std": 0.029693147509592184,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final",
+      "accuracy_mean": 0.28356481481481477,
+      "accuracy_std": 0.02530464248735584,
+      "kappa_mean": 0.04475308641975308,
+      "kappa_std": 0.03373952331647446,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_ea_final",
+      "accuracy_mean": 0.2743055555555555,
+      "accuracy_std": 0.03203322338680104,
+      "kappa_mean": 0.032407407407407406,
+      "kappa_std": 0.04271096451573471,
+      "n_subjects": 9
+    },
+    {
+      "variant": "zscore_ea_final",
+      "accuracy_mean": 0.27044753086419754,
+      "accuracy_std": 0.04572695182107733,
+      "kappa_mean": 0.02726337448559672,
+      "kappa_std": 0.06096926909476975,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final_depth2",
+      "accuracy_mean": 0.2808641975308642,
+      "accuracy_std": 0.023231588298340426,
+      "kappa_mean": 0.04115226337448562,
+      "kappa_std": 0.030975451064453905,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final_depth4",
+      "accuracy_mean": 0.2719907407407407,
+      "accuracy_std": 0.028444920665380808,
+      "kappa_mean": 0.02932098765432097,
+      "kappa_std": 0.03792656088717442,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final_depth6",
+      "accuracy_mean": 0.2746913580246914,
+      "accuracy_std": 0.029025066163277824,
+      "kappa_mean": 0.03292181069958849,
+      "kappa_std": 0.03870008821770374,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final_depth8",
+      "accuracy_mean": 0.27006172839506176,
+      "accuracy_std": 0.03168751419503252,
+      "kappa_mean": 0.026748971193415634,
+      "kappa_std": 0.042250018926710015,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final_depth10",
+      "accuracy_mean": 0.2689043209876544,
+      "accuracy_std": 0.025044494393699823,
+      "kappa_mean": 0.025205761316872428,
+      "kappa_std": 0.03339265919159977,
+      "n_subjects": 9
+    },
+    {
+      "variant": "raw_scale_final_depthall",
+      "accuracy_mean": 0.28356481481481477,
+      "accuracy_std": 0.02530464248735584,
+      "kappa_mean": 0.04475308641975308,
+      "kappa_std": 0.03373952331647446,
+      "n_subjects": 9
+    }
+  ]
+}

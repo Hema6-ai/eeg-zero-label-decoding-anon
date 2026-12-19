@@ -1,0 +1,3 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+LaBraM zero-shot: narrowband (8-32Hz) vs wideband (0.1-75Hz+notch),9,2.449845679012346,0.8873456790123462,3.915895061728395,0.7777388339700835,0.02734375,0.5555555555555556,7,2,False
+LaBraM positive control: narrowband vs wideband (0.1-75Hz+notch),9,0.2314814814814816,-2.8549382716049383,2.9706790123456774,1.4962212772829842,0.734375,0.1111111111111111,5,4,False

@@ -1,0 +1,44 @@
+[
+  {
+    "comparison": "[final output, incl. fc_norm] official vs braindecode-default(learned_patcher=True, current pipeline)",
+    "max_abs_diff": 11.070316314697266,
+    "mean_abs_diff": 0.942139744758606,
+    "mean_cosine_sim": 0.12468105554580688,
+    "std_cosine_sim": 0.04480255767703056
+  },
+  {
+    "comparison": "[final output, incl. fc_norm] official vs braindecode-no_learned_patcher(official-equivalent reshape)",
+    "max_abs_diff": 10.326017379760742,
+    "mean_abs_diff": 0.9556291699409485,
+    "mean_cosine_sim": 0.10760276019573212,
+    "std_cosine_sim": 0.015014630742371082
+  },
+  {
+    "comparison": "[final output, incl. fc_norm] braindecode-default vs braindecode-no_learned_patcher",
+    "max_abs_diff": 3.9902024269104004,
+    "mean_abs_diff": 0.5294910669326782,
+    "mean_cosine_sim": 0.7610275149345398,
+    "std_cosine_sim": 0.11370093375444412
+  },
+  {
+    "comparison": "[pre-fc_norm trunk only] official vs braindecode-default(learned_patcher=True, current pipeline)",
+    "max_abs_diff": 2.2022106647491455,
+    "mean_abs_diff": 0.26544710993766785,
+    "mean_cosine_sim": 0.8475562334060669,
+    "std_cosine_sim": 0.01874997839331627
+  },
+  {
+    "comparison": "[pre-fc_norm trunk only] official vs braindecode-no_learned_patcher(official-equivalent reshape)",
+    "max_abs_diff": 1.9462306499481201,
+    "mean_abs_diff": 0.31598544120788574,
+    "mean_cosine_sim": 0.8112960457801819,
+    "std_cosine_sim": 0.005212212912738323
+  },
+  {
+    "comparison": "[pre-fc_norm trunk only] braindecode-default vs braindecode-no_learned_patcher",
+    "max_abs_diff": 1.1588480472564697,
+    "mean_abs_diff": 0.1842205822467804,
+    "mean_cosine_sim": 0.9357385635375977,
+    "std_cosine_sim": 0.028476586565375328
+  }
+]

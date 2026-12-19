@@ -1,0 +1,2 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+LaBraM in-distribution probe: buggy -> qk_norm/layer-scale fixed,9,1.9290123456790111,-1.5419764230904952e-15,3.7037037037037015,0.952993307323168,0.09765625,0.3333333333333333,6,3,False

@@ -1,0 +1,7 @@
+# System: Windows (Windows-10-10.0.26300-SP0); Processor: AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD; Logical CPUs: 12
+# Single BCI-IV 2a LOSO fold, held_out_subject=1, seed=42, device=cpu
+method,train_time_s,infer_time_per_trial_s,fold_accuracy,n_test_trials,note
+FgMDM,8.574289500000305,0.0005543805555387533,0.5694444444444444,576,
+MEKT-lite (tuned),9.370837399997981,0.01626881493055205,0.578125,576,"transductive: total time is adaptation+classification combined; infer/trial is that total amortized per trial, not a separate forward pass"
+SPDNet (matched protocol),29.822379399993224,9.541076390936117e-05,0.5920138888888888,576,32 epochs run before early stopping (patience=20)
+EEGNetv4,413.60433059999195,0.0006530888888897203,0.6649305555555556,576,41 epochs run before early stopping (patience=20)

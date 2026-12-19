@@ -1,0 +1,6 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+official zero-shot narrowband kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.03569190011680441,nan,7,1,True
+official zero-shot wideband kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.0078125,nan,8,1,True
+official positive control kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.0078125,nan,8,1,True
+official fine-tune full-backbone kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.00390625,nan,9,0,True
+official fine-tune last-2-blocks kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.011718685599768628,nan,8,0,True

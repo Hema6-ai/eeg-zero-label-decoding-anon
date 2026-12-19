@@ -1,0 +1,2 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+LaBraM positive control: default(learned_patcher) vs official-equivalent reshape,9,-1.2731481481481486,-3.1635802469135803,0.8873456790123441,1.0346559509044964,0.25,-0.5555555555555556,2,7,False

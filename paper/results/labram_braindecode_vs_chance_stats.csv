@@ -1,0 +1,4 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+braindecode zero-shot narrowband kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.30078125,nan,7,2,False
+braindecode zero-shot wideband kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.00390625,nan,9,0,True
+braindecode positive control kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.01171875,nan,8,1,True

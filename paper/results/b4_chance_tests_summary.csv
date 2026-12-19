@@ -1,0 +1,8 @@
+method,n,n_not_above_chance_0.05,fraction_not_above_chance_0.05,n_below_30pct_old_rule
+MEKT_BCI2a,9,0,0.0,1
+MEKTensemble_BCI2a,9,0,0.0,0
+FgMDM_PhysioNet30,6,4,0.6666666666666666,0
+MEKTlite_PhysioNet30,6,3,0.5,0
+FgMDM_PhysioNet109,109,39,0.3577981651376147,7
+MEKTlite_PhysioNet109_tuned,109,42,0.3853211009174312,2
+MEKTlite_PhysioNet109_default,109,42,0.3853211009174312,3

@@ -1,0 +1,14 @@
+metric,value
+population_n,95
+population_mean_acc_pct,51.44136842105264
+population_fraction_above_chance,0.6421052631578947
+bootstrap_draws,10000
+subset_mean_acc_pct_mean,51.44992433333334
+subset_mean_acc_pct_std,5.070209124484211
+subset_mean_acc_pct_p2.5,41.68983333333333
+subset_mean_acc_pct_p97.5,61.496972222222205
+subset_frac_not_above_chance_mean,0.3569555555555556
+subset_frac_not_above_chance_p2.5,0.11111111111111116
+subset_frac_not_above_chance_p97.5,0.6666666666666667
+prob_frac_equals_0,0.0142
+prob_frac_ge_1_of_9,0.9858

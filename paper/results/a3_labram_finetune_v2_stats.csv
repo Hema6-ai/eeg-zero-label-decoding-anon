@@ -1,0 +1,5 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+"LaBraM v2 fine-tune (full) vs EEGNetv4+EA (seed-avg 42/0/123, BCI-IV 2a)",9,-20.171039094650205,-27.694187242798357,-13.181584362139917,3.7230753899426365,0.00390625,-1.0,0,9,True
+"LaBraM v2 fine-tune (last2) vs EEGNetv4+EA (seed-avg 42/0/123, BCI-IV 2a)",9,-20.769032921810698,-28.356481481481477,-13.61882716049383,3.7714698632270136,0.00390625,-1.0,0,9,True
+LaBraM v2 fine-tune (full) kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.01953125,nan,8,1,True
+LaBraM v2 fine-tune (last2) kappa vs chance (kappa=0),9,nan,nan,nan,nan,0.0390625,nan,7,2,True

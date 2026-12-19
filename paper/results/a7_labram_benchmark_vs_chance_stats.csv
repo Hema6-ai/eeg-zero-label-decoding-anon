@@ -1,0 +1,5 @@
+comparison,n_subjects,mean_diff_pp,ci_lo_pp,ci_hi_pp,bootstrap_se_pp,wilcoxon_p,rank_biserial,n_improved,n_worse,holm_significant
+zero-shot (benchmark preproc) kappa vs chance,9,nan,nan,nan,nan,0.01171875,nan,8,1,True
+positive control (benchmark preproc) kappa vs chance,9,nan,nan,nan,nan,0.00390625,nan,9,0,True
+full-backbone (benchmark preproc) kappa vs chance,9,nan,nan,nan,nan,0.00390625,nan,9,0,True
+last-2 (benchmark preproc) kappa vs chance,9,nan,nan,nan,nan,0.00390625,nan,9,0,True
