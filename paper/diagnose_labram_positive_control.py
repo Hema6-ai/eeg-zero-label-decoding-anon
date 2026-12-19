@@ -58,7 +58,7 @@ RESULTS_DIR = config.RESULTS_DIR
 def load_subject_sessions_labram(subject, zscore: bool, channels=None):
     """BCI-IV 2a at LaBraM's native 200Hz convention, restricted to `channels` (defaults to
     whichever of this project's 22 channels this run's downloaded checkpoint can represent, via
-    get_labram_channels() -- round-3 revision: no longer a hardcoded 20-channel list), split by
+    get_labram_channels() -- derived from the checkpoint itself, not a hardcoded 20-channel list), split by
     its native train/eval session labels (same split paper/train_eegnet_baseline.py::
     load_subject_sessions uses, just at this experiment's sampling rate/channel subset).
     zscore=False keeps MOABB's native amplitude scale (mean-centered per trial, but NOT divided by

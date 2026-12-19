@@ -1,4 +1,4 @@
-"""Subject-level robustness check (TMLR revision, Phase VIII.5): for each key paired comparison,
+"""Subject-level robustness check: for each key paired comparison,
 leave-one-subject-out jackknife -- recompute the paired Wilcoxon test with each single subject
 removed in turn, to check whether any one subject's removal flips the significance conclusion.
 Distinct from Holm-Bonferroni correction (which controls the multiple-comparison family-wise

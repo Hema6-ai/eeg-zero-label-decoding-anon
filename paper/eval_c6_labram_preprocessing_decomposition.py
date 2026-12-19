@@ -1,16 +1,14 @@
-"""LaBraM preprocessing decomposition.
-
-Verbatim task: "LaBraM preprocessing decomposition: full-backbone fine-tuning, official code,
+"""LaBraM preprocessing decomposition: full-backbone fine-tuning, official code,
 3 seeds, LOSO n=9, one factor at a time from the narrowband convention: scale (z-score vs
-raw/100), band (8-32 Hz vs 0.1-75 Hz + notch), window (3 s vs 4 s). Report which element drives
-the gain."
+raw/100), band (8-32 Hz vs 0.1-75 Hz + notch), window (3 s vs 4 s). Reports which element drives
+the gain.
 
-The two endpoints of this factorial already exist from earlier rounds, both via the official
+The two endpoints of this factorial already exist, both via the official
 LaBraM model code (paper/eval_labram_official.py::load_official_model/train_one_fold_official):
-  - "narrowband" (P2, round 5): 8-32Hz (moabb MotorImagery default), per-trial z-score, 3s window
+  - "narrowband" (P2): 8-32Hz (moabb MotorImagery default), per-trial z-score, 3s window
     -- paper/results/labram_official_finetune_full_seeds{42,0,123}.csv
     (loaded via paper.eval_foundation_model_labram.load_bnci_200hz, a moabb-paradigm pipeline)
-  - "official" (P1, round 6/7): 0.1-75Hz+50Hz-notch, raw/100 scale, 4s window
+  - "official" (P1): 0.1-75Hz+50Hz-notch, raw/100 scale, 4s window
     -- paper/results/a7_labram_p1s2_loso_benchmark_preproc.csv
     (loaded via paper.eval_labram_benchmark_reproduction._load_subject_pooled /
     eval_labram_factorial.py's load_benchmark_style, a manual mne-pipeline)

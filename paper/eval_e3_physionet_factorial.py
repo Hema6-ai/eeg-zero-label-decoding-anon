@@ -1,8 +1,7 @@
 """Replicate the preprocessing-vs-architecture factorial
 (Section 10.1, paper/eval_factorial.py) at PhysioNet scale (up to 109 subjects, 12x the sample of
-BCI-IV 2a) -- directly answers reviewer Critical Issue 2 ("strengthen the statistical evidence for
-time-window selection and covariance estimation; distinguish statistically-supported findings from
-empirical trends").
+BCI-IV 2a) to strengthen the statistical evidence for time-window selection and covariance
+estimation, distinguishing statistically-supported findings from empirical trends.
 
 Identical design to paper/eval_factorial.py, with PhysioNet substituted for BCI-IV 2a: same 4
 windows, same 2 estimators, same 2 methods (FgMDM, MEKT-lite at the FIXED "default" config

@@ -1,7 +1,7 @@
-"""TMLR round-3 revision, Task A1: pretrained-weight loading diagnostic for the LaBraM checkpoint
-used throughout this project (paper/eval_foundation_model_labram.py).
+"""Pretrained-weight loading diagnostic for the LaBraM checkpoint used throughout this project
+(paper/eval_foundation_model_labram.py).
 
-Two checks, both addressing the reviewer's concern that near-chance LaBraM performance could be
+Two checks, both addressing the concern that near-chance LaBraM performance could be
 an artifact of a broken or partial weight load rather than a genuine property of the checkpoint:
 
 1. State-dict key audit. Reports exactly which keys matched between the downloaded checkpoint and

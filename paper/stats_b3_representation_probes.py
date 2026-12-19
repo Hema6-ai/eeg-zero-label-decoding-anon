@@ -1,7 +1,8 @@
 """Paired significance tests (Wilcoxon, Holm-corrected, bootstrap CI, rank-biserial effect size --
 same machinery as paper/stats_analysis.py, reused directly) over
-paper/results/b3_representation_probes_perfold.csv, to decide the narrower claim Task B3 asks
-for. Two comparison families, each independently Holm-corrected:
+paper/results/b3_representation_probes_perfold.csv, to decide whether the trained representation
+beats the unsupervised handcrafted baselines. Two comparison families, each independently
+Holm-corrected:
 
   FAMILY 1 (strict, matched dimensionality): trained MAE vs random-init MAE, at 256-d (raw CLS
   features) and at 3-d (after supervised LDA projection), in both protocols -- 4 comparisons x
@@ -9,8 +10,8 @@ for. Two comparison families, each independently Holm-corrected:
   FAMILY 2 (cross-dimensionality, descriptive): trained MAE (256-d) vs each unsupervised
   handcrafted alternative (log band-power 44-d, tangent-space covariance 253-d), in both
   protocols -- 4 comparisons x 2 metrics = 8 tests. Not matched in dimensionality; included
-  because this is the literal comparison the reviewer and Task B3's own example wording ask for
-  ("no better than unsupervised log band-power").
+  because this is the literal comparison the "no better than unsupervised log band-power" claim
+  asks for.
 
     python -m paper.stats_b3_representation_probes
 """

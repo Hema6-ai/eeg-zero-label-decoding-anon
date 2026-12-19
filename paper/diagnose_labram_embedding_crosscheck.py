@@ -22,8 +22,9 @@ pretrained weights. This script compares three configurations against the offici
   (2) braindecode, patcher bypassed (learned_patcher=False, plain reshape -- official-equivalent)
   (3) the official repository's own NeuralTransformer + its own checkpoint (the reference)
 A large mismatch between (1) and (3), closing substantially in (2), would mean the extra trained
-conv is itself degrading the frozen representation independent of the Task A1 qk-norm bug -- a
-mismatch is a finding to fix, per this task's own instruction.
+conv is itself degrading the frozen representation independent of the qk-norm weight-loading bug
+fixed elsewhere in this project (see diagnose_labram_qknorm_fix.py) -- a mismatch here is a finding
+to fix, not to explain away.
 
     python -m paper.diagnose_labram_embedding_crosscheck
 """

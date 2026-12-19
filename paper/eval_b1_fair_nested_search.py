@@ -1,24 +1,24 @@
 """Fair nested hyperparameter search for FgMDM and MEKT-lite.
 
-Task as given (verbatim): "Fair search for FgMDM and nested MEKT hyperparameters (BCI-IV 2a n=9,
-Cho2017 n=52, PhysioNet at the full n if CPU allows, else the fixed 30-subject subset plus the
-full set with a reduced grid; state which). Per outer fold, the inner loop (source subjects only)
-searches: window (the same candidate windows used for the ensemble), covariance estimator (lwf,
-corr, and any other used), and for MEKT-lite also k {10, 20, 50, 100}, lambda {0.5, 1, 2},
-iterations {5, 10, 20}. Select the best FgMDM configuration and the best MEKT-lite configuration
-by inner accuracy, and build the top-8 ensemble from the same grid. Report outer accuracy, kappa
-and balanced accuracy for: FgMDM (default window), FgMDM (nested search), MEKT-lite (nested
-search), ensemble (nested search); paired Wilcoxon with Holm, CI and effect size for each pair."
+Protocol: on BCI-IV 2a (n=9), Cho2017 (n=52), and PhysioNet (full n where CPU-feasible, else the
+fixed 30-subject subset plus the full set with a reduced grid -- see below for which and why). Per
+outer fold, the inner loop (source subjects only) searches: window (the same candidate windows used
+for the ensemble), covariance estimator (lwf, corr, and any other used), and for MEKT-lite also
+k {10, 20, 50, 100}, lambda {0.5, 1, 2}, iterations {5, 10, 20}. Selects the best FgMDM
+configuration and the best MEKT-lite configuration by inner accuracy, and builds the top-8 ensemble
+from the same grid. Reports outer accuracy, kappa and balanced accuracy for: FgMDM (default
+window), FgMDM (nested search), MEKT-lite (nested search), ensemble (nested search); paired
+Wilcoxon with Holm, CI and effect size for each pair.
 
-Window/estimator candidates (verbatim: "the same candidate windows used for the ensemble"):
+Window/estimator candidates ("the same candidate windows used for the ensemble"):
 reused directly from paper/eval_mekt_ensemble.py's verified 8-member-ensemble configuration --
 WINDOWS = [(0.3,2.5),(0.5,2.5),(0.5,2.0),(0.5,3.0)], ESTIMATORS = [lwf, corr]. No other covariance
 estimator is used anywhere else in this paper as a primary lever (paper/eval_e4_nested_selection.py
 tried adding "oas" and explicitly dropped it again for the same reason), so "any other used" is
 satisfied by these two alone.
 
-MEKT GRID -- measured compute cost forced a disclosed reduction, exactly as task B1's own text
-anticipates ("state which"). A feasibility probe (one mekt_lite call per setting, BCI-IV 2a,
+MEKT GRID -- measured compute cost forced a disclosed reduction from the literal full grid
+(see manuscript Section 5.1 for the disclosure). A feasibility probe (one mekt_lite call per setting, BCI-IV 2a,
 window (0.5,3.0), estimator lwf, timed directly, NOT used as a reported result) gave:
   k=10,  n_iter=5  -> 6.0s
   k=50,  n_iter=10 -> 13.8s
@@ -48,7 +48,7 @@ fixed, deterministic (seed=42) subsample of inner-validation subjects (MAX_INNER
 instead of every source subject.
 
 PhysioNet population: this script defaults to the fixed, seed-42-sampled 30-subject subset already
-used throughout this paper's other compute-bounded analyses (paper/run_dl_loso_sweep.py's task E1,
+used throughout this paper's other compute-bounded analyses (paper/run_dl_loso_sweep.py,
 paper/eval_e3_physionet_factorial.py, paper/eval_e4_nested_selection.py) for the SAME disclosed
 reason -- full n=109 multiplies an already-reduced-grid, already-subsampled-inner-fold search by
 another ~3.6x. Pass dataset="physionet_full" to attempt the full n=109 population instead (very

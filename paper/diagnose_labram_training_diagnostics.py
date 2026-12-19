@@ -1,8 +1,8 @@
 """Training diagnostics for the LaBraM source-only fine-tuning
 pipeline (`eval_labram_source_finetune_v2.py`), at 3 representative subjects (1, 5, 9 -- spanning
 the low/mid/high end of this paper's existing per-subject accuracy spread) rather than the full
-n=9, per the task's own "or three representative subjects if time-limited" allowance -- this round's
-CPU-only compute budget is already fully committed to Task A3's full n=9 x 2 modes x 3 seeds rerun.
+n=9, given a CPU-only compute budget that is already fully committed to a separate full
+n=9 x 2 modes x 3 seeds rerun elsewhere in this project.
 
 Five checks:
   (i)   Tiny-batch overfit test: the full-backbone model, given a single fixed 16-trial batch and

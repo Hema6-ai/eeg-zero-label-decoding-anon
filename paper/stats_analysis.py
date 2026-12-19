@@ -1,6 +1,6 @@
 """Subject-level paired statistical analysis, computed end-to-end from real per-subject result
-CSVs (not hardcoded numbers), addressing TMLR review Critical Issue C: distinguish statistically
-supported findings from empirical trends, and correct for multiple comparisons.
+CSVs (not hardcoded numbers), to distinguish statistically supported findings from empirical
+trends and correct for multiple comparisons.
 
 For each named comparison (A -> B), both sides must be per-subject CSVs with a `held_out_subject`
 column aligned on the same subject IDs (paired by construction -- LOSO folds are 1:1 per subject).
@@ -203,7 +203,7 @@ def main():
     pn_mekt_default = _load_per_subject("physionet_comprehensive_mekt_default.csv")
     pn_mekt_tuned = _load_per_subject("physionet_comprehensive_mekt_tuned.csv")
     # Deep-learning PhysioNet results (reversed-direction pretraining, see
-    # reports/physionet_deep_learning_comparison.md); SPDNet is the standout performer there.
+    # paper/eval_physionet_loso_deep.py); SPDNet is the standout performer there.
     pn_spdnet = _load_per_subject("physionet_loso_spdnet.csv")
     pn_mae_grl = _load_per_subject("physionet_loso_mae_grl.csv")
 
@@ -214,7 +214,7 @@ def main():
         ("PhysioNet: MDM -> FgMDM", pn_mdm, pn_fgmdm),
         ("PhysioNet: FgMDM -> MEKT (default)", pn_fgmdm, pn_mekt_default),
         ("PhysioNet: RPA -> MEKT (default)", pn_rpa, pn_mekt_default),
-        # Reviewer-relevant: on BCI-IV 2a, tuning (k=50/lam=1/20iter vs k=100/lam=1/5iter) IMPROVED
+        # On BCI-IV 2a, tuning (k=50/lam=1/20iter vs k=100/lam=1/5iter) IMPROVED
         # accuracy (46.26% -> 48.48%); check whether that tuning (done by looking at BCI-IV 2a's
         # own 9-subject LOSO accuracy) also helps on PhysioNet's independent 109-subject population,
         # or whether it was specific to the 9 subjects it was tuned against.

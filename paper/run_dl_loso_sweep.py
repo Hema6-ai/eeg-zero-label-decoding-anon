@@ -7,7 +7,7 @@ are supervised end-to-end baselines, trained directly for 3/4-class motor-imager
 to test whether a purpose-built supervised CNN/attention architecture -- not a self-supervised one
 -- can beat MEKT/the 8-member ensemble when given the same zero-target-label constraint.
 
-Protocol (exactly as task E1 specifies):
+Protocol:
   - LOSO: for each held-out TARGET subject, train only on the other SOURCE subjects.
   - Early stopping uses one SOURCE subject held out as a validation subject (never the target,
     never any subject outside the current fold's source set) -- so no test-subject tuning anywhere.

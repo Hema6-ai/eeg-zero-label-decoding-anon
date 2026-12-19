@@ -12,7 +12,7 @@ __pycache__/
 *.pyc
 *.pyo
 
-# Stale/partial result backups (kept locally only, not reviewer-facing)
+# Stale/partial result backups (kept locally only, not released publicly)
 *.bak
 *_bak
 *stale*

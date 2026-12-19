@@ -89,10 +89,10 @@ def main():
             for seed in required_seeds:
                 n_done = len(completeness[arch][seed])
                 msg_lines.append(f"  {arch} seed={seed}: {n_done}/{n_full} folds")
-        msg_lines.append("Per task C2's own documented fallback: every claim about ShallowFBCSPNet "
+        msg_lines.append("Documented fallback: every claim about ShallowFBCSPNet "
                           "and ATCNet at this scale must be softened to n=30 (the physionet30 "
                           "subset already covered by paper/eval_c1_equal_budget_tuning.py and "
-                          "reported in the main E1 architecture-comparison section) until this "
+                          "reported in the main architecture-comparison section) until this "
                           "completes.")
         notice = "\n".join(msg_lines)
         print(notice, flush=True)

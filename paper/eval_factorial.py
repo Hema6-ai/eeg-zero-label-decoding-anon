@@ -1,12 +1,11 @@
-"""Factorial preprocessing-vs-architecture experiment (TMLR revision directive, mandatory Phase
-IV). Full orthogonal grid for the two CPU-fast, non-learned method families (no retraining needed
+"""Factorial preprocessing-vs-architecture experiment.
+Full orthogonal grid for the two CPU-fast, non-learned method families (no retraining needed
 per cell): time window (4 levels) x covariance estimator (2 levels) x method (FgMDM, MEKT-lite
 default). SPDNet (the deep-learning representative) is added at the default window only, both
-estimators (see paper/train_spdnet.py --cov-estimator and reports/factorial_experiment_report.md
-for why a full 4-window x SPDNet retrain grid was judged not worth the additional ~6-8 GPU-hours
-this session, given the two fast factors already estimate the window effect within the
-classical/domain-adaptation methods, and the estimator effect is checked across ALL THREE method
-families at the default window).
+estimators (see paper/train_spdnet.py --cov-estimator; a full 4-window x SPDNet retrain grid was
+judged not worth the additional ~6-8 GPU-hours, given the two fast factors already estimate the
+window effect within the classical/domain-adaptation methods, and the estimator effect is checked
+across ALL THREE method families at the default window).
 
 Hyperparameters are NOT retuned per cell -- MEKT always uses k=100/lam=1.0/5 iterations (the
 BCI-IV 2a "default" config already established before this experiment), never the window-specific

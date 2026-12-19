@@ -1,8 +1,8 @@
-"""TMLR round-3 revision, Task A1/A6: tests whether the qk_norm/init_values weight-loading fix
+"""Tests whether the qk_norm/init_values weight-loading fix
 in `paper/eval_foundation_model_labram.py::load_frozen_labram` (see that function's docstring)
 changes the near-chance in-distribution linear-probe result from
 `paper/diagnose_labram_positive_control.py`'s "zscore_final" variant (26.31% +/- 3.51%, the
-best-performing positive-control variant found in the prior revision round). Runs the identical
+best-performing positive-control variant found so far). Runs the identical
 same-subject train/test protocol (BCI-IV 2a native train/eval sessions, z-scored input, no
 alignment, CLS token at full depth) with the FIXED model (qk_norm + layer-scale now loaded) side
 by side with a BUGGY model constructed the old way (qk_norm=None, init_values=None, silently
@@ -88,9 +88,9 @@ def main():
     subjects = config.EVAL_SUBJECTS
     os.makedirs(RESULTS_DIR, exist_ok=True)
 
-    print("=== Buggy (qk_norm=None, init_values=None -- the pre-fix, round-2 convention) ===", flush=True)
+    print("=== Buggy (qk_norm=None, init_values=None -- the pre-fix convention) ===", flush=True)
     buggy_accs = run_variant(fixed=False, subjects=subjects)
-    print("\n=== Fixed (qk_norm + layer-scale loaded, Task A1 fix) ===", flush=True)
+    print("\n=== Fixed (qk_norm + layer-scale loaded) ===", flush=True)
     fixed_accs = run_variant(fixed=True, subjects=subjects)
 
     buggy_vals = np.array(list(buggy_accs.values()))

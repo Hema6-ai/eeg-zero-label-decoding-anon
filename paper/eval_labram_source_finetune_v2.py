@@ -1,5 +1,6 @@
-"""LaBraM source-only fine-tuning, rerun with (a) the Task A1
-weight-loading fix applied to the frozen starting point, and (b) hyperparameters matching the
+"""LaBraM source-only fine-tuning, rerun with (a) the qk-norm/layer-scale
+weight-loading fix (paper/eval_foundation_model_labram.py::load_frozen_labram) applied to the
+frozen starting point, and (b) hyperparameters matching the
 official repository's own fine-tuning recipe as closely as this project's much smaller, 9-subject
 LOSO setting allows (verified against the official repo's own argparse defaults in
 `run_class_finetuning.py`, this session):

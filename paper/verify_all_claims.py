@@ -70,9 +70,9 @@ CLAIMS = [
      "labram_official_zeroshot_wideband.csv", 28.88, 2.76, 0.052, 9),
     ("LaBraM OFFICIAL implementation, positive control (raw scale, no alignment, full depth)",
      "labram_official_positive_control_perfold.csv", 29.75, 3.78, 0.063, 9),
-    ("LaBraM OFFICIAL implementation, zero-shot, BENCHMARK preprocessing (round 7, Task A5)",
+    ("LaBraM OFFICIAL implementation, zero-shot, BENCHMARK preprocessing",
      "a7_labram_zeroshot_benchmark_preproc.csv", 28.36, 2.56, 0.0448, 9),
-    ("LaBraM OFFICIAL implementation, positive control, BENCHMARK preprocessing (round 7, Task A5)",
+    ("LaBraM OFFICIAL implementation, positive control, BENCHMARK preprocessing",
      "a7_labram_positive_control_benchmark_preproc.csv", 29.75, 3.94, 0.0633, 9),
     ("BCI-IV 2a SPDNet (lwf, factorial baseline)", "zero_shot_spdnet.csv", 44.12, 12.21, 0.255, 9),
     ("BCI-IV 2a SPDNet (corr, factorial check)", "zero_shot_spdnet_corrcov.csv", 45.79, 14.33, 0.277, 9),
@@ -83,7 +83,7 @@ CLAIMS = [
      "e1_dlloso_spdnet_matched_ea_default_seed42_physionet30.csv", 45.30, 11.76, None, 30),
     ("PhysioNet full-population ensemble (protocol-effect baseline)",
      "physionet_full_pipeline_109.csv", 51.95, 15.57, None, 109),
-    # Phase 1 robustness check: tuned matched-protocol SPDNet (Section 13.3).
+    # Robustness check: tuned matched-protocol SPDNet (Section 13.3).
     ("Tuned matched-protocol SPDNet BCI-IV 2a (seed 42)",
      "e1_dlloso_spdnet_tuned_ea_default_seed42_bci2a.csv", 47.76, 12.06, None, 9),
     ("Tuned matched-protocol SPDNet PhysioNet30 (seed 42)",
@@ -134,7 +134,7 @@ SEED_AVERAGED_CLAIMS = [
     ),
     (
         "EEGNetv4+EA, 4s window (matched to LaBraM benchmark preprocessing), LOSO (seed-avg, "
-        "seeds 42/0/123) -- round 7, Task A4",
+        "seeds 42/0/123)",
         ["e1_dlloso_eegnetv4_ea_bench4s_seed42_bci2a.csv",
          "e1_dlloso_eegnetv4_ea_bench4s_seed0_bci2a.csv",
          "e1_dlloso_eegnetv4_ea_bench4s_seed123_bci2a.csv"],
@@ -142,7 +142,7 @@ SEED_AVERAGED_CLAIMS = [
     ),
 ]
 
-# A6 (round 6): published-benchmark-protocol reproduction is a single fixed split (1 run per
+# Published-benchmark-protocol reproduction is a single fixed split (1 run per
 # seed, not 9 LOSO folds), so its 3-seed mean/std is checked directly from the one summary CSV
 # (not the SEED_AVERAGED_CLAIMS per-subject-then-across-subject pattern above, which needs >=2
 # per-fold rows per file to average over).
@@ -236,7 +236,7 @@ def main():
         print(f"\nA6 benchmark-protocol reproduction: MISSING FILE: {a6_path}")
         failures.append(("A6 benchmark-protocol reproduction", "missing file"))
 
-    # Round 7, Task A2/A3: factorial cells. Each CSV has a "seed" column (and, for the LOSO
+    # LaBraM preprocessing-factorial cells. Each CSV has a "seed" column (and, for the LOSO
     # cells, a "held_out_subject" column); per-subject means across seeds are computed here
     # directly rather than via the SEED_AVERAGED_CLAIMS pattern (which expects one file per seed,
     # not one file with a seed column).
@@ -262,13 +262,13 @@ def main():
         if not ok:
             failures.append((label, "recomputed values do not match claim"))
 
-    _check_factorial("Round 7 P1S2: 9-fold LOSO, benchmark preprocessing (official, full-backbone)",
+    _check_factorial("P1S2: 9-fold LOSO, benchmark preprocessing (official, full-backbone)",
                       "a7_labram_p1s2_loso_benchmark_preproc.csv", 44.17, 5.56, True, 9)
-    _check_factorial("Round 7 P2S1: fixed split, our LOSO preprocessing (official, full-backbone)",
+    _check_factorial("P2S1: fixed split, our LOSO preprocessing (official, full-backbone)",
                       "a7_labram_p2s1_fixedsplit_loso_preproc.csv", 26.82, 1.55, False, 3)
-    _check_factorial("Round 7 A5: fine-tune last-2-blocks LOSO, benchmark preprocessing (official)",
+    _check_factorial("Fine-tune last-2-blocks LOSO, benchmark preprocessing (official)",
                       "a7_labram_p1s2_last2_loso_benchmark_preproc.csv", 31.33, 2.80, True, 9)
-    # Round 7 A3 (restricted training pool) has two held-out subjects, each its own aggregate,
+    # Restricted training pool has two held-out subjects, each its own aggregate,
     # not one combined aggregate -- checked directly below rather than via _check_factorial.
     a3_path = os.path.join(RESULTS_DIR, "a7_labram_restricted_pool_8_9.csv")
     if os.path.exists(a3_path):
@@ -278,13 +278,13 @@ def main():
             accs = np.array([float(r["accuracy"]) for r in rows if int(r["held_out_subject"]) == subj])
             ok = len(accs) == 3 and abs(accs.mean() * 100 - claim_acc) < 0.1 and abs(accs.std() * 100 - claim_std) < 0.1
             a3_ok = a3_ok and ok
-            print(f"Round 7 A3 restricted-pool subject {subj}: acc={accs.mean()*100:.2f}% "
+            print(f"Restricted-pool subject {subj}: acc={accs.mean()*100:.2f}% "
                   f"(claimed {claim_acc}), {'OK' if ok else 'MISMATCH'}")
         if not a3_ok:
-            failures.append(("Round 7 A3 restricted-pool", "recomputed values do not match claim"))
+            failures.append(("Restricted-pool", "recomputed values do not match claim"))
     else:
-        print(f"\nRound 7 A3 restricted-pool: MISSING FILE: {a3_path}")
-        failures.append(("Round 7 A3 restricted-pool", "missing file"))
+        print(f"\nRestricted-pool: MISSING FILE: {a3_path}")
+        failures.append(("Restricted-pool", "missing file"))
 
     total_claims = len(CLAIMS) + len(SEED_AVERAGED_CLAIMS) + 1 + 1 + 3 + 1
     print(f"\n{total_claims - len(failures)}/{total_claims} claims independently verified.")

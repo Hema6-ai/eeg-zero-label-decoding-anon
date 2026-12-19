@@ -1,6 +1,6 @@
 """Lightweight, no-fine-tuning zero-shot comparison against LaBraM (Jiang et al., 2024), a
-pretrained EEG foundation model, addressing TMLR review Critical Issue D (absence of comparisons
-with recent EEG foundation models).
+pretrained EEG foundation model, filling the absence of comparisons with recent EEG foundation
+models.
 
 Model and checkpoint
 ---------------------
@@ -72,9 +72,9 @@ from paper.models.heads import LinearProbe
 from paper.utils import classification_metrics
 
 # Reproduced verbatim from https://github.com/935963004/LaBraM/blob/main/utils.py (official repo,
-# cloned and inspected directly, TMLR round-3 revision Task A2/A3). This is the FULL 136-entry
-# vocabulary, not a truncated subset: round-3 revision discovered that the earlier
-# STANDARD_1020_FIRST_64 truncation (and the resulting LABRAM_CHANNELS/DROPPED_CHANNELS below) was
+# cloned and inspected directly). This is the FULL 136-entry
+# vocabulary, not a truncated subset: inspecting the official repo directly discovered that the
+# earlier STANDARD_1020_FIRST_64 truncation (and the resulting LABRAM_CHANNELS/DROPPED_CHANNELS below) was
 # an artifact of one specific braindecode-converted checkpoint's smaller position_embedding table
 # (65 = 1 CLS + 64 channel slots), not a property of the official LaBraM architecture (whose own
 # checkpoint's real position_embedding is (1, 129, 200) = 1 CLS + 128 channel slots -- verified by
@@ -98,7 +98,7 @@ STANDARD_1020_FULL = [
     "T1", "T2", "FTT9h", "TTP7h", "TPP9h", "FTT10h", "TPP8h", "TPP10h",
 ]
 
-# Backwards-compatible alias: earlier round-2 code imported this name. Kept pointing at the first
+# Backwards-compatible alias: earlier code imported this name. Kept pointing at the first
 # 64 entries of the full table (identical values to the old hardcoded list) so any stale import
 # still resolves, though new code should use STANDARD_1020_FULL + usable_channels_for_checkpoint.
 STANDARD_1020_FIRST_64 = STANDARD_1020_FULL[:64]
@@ -148,8 +148,8 @@ def download_labram_checkpoint():
     """Downloads (or reuses an already-downloaded, in-process-cached) copy of the braindecode-
     converted LaBraM-base checkpoint and returns (state_dict_without_embeddings, orig_pos_embed,
     orig_temp_embed). Centralized here so every caller checks the SAME checkpoint's actual
-    position_embedding size rather than assuming a fixed channel count -- round-3 revision found
-    this varies (65 vs. 129 slots observed across environments/download times)."""
+    position_embedding size rather than assuming a fixed channel count -- this
+    varies (65 vs. 129 slots observed across environments/download times)."""
     if "data" in _CHECKPOINT_CACHE:
         return _CHECKPOINT_CACHE["data"]
     ckpt_path = hf_hub_download("braindecode/Labram-Braindecode", "braindecode_labram_base.pt")
@@ -166,8 +166,8 @@ def download_labram_checkpoint():
 def get_labram_channels():
     """Determines, from the ACTUAL downloaded checkpoint's position_embedding size, which of this
     project's 22 channels (config.COMMON_CHANNELS) this checkpoint can represent. Replaces the
-    round-2 convention of a hardcoded 20-channel LABRAM_CHANNELS list, which assumed a specific
-    (65-slot) checkpoint; round-3 found the actual downloaded file's size is not always that."""
+    earlier convention of a hardcoded 20-channel LABRAM_CHANNELS list, which assumed a specific
+    (65-slot) checkpoint; the actual downloaded file's size is not always that."""
     _, orig_pos_embed, _ = download_labram_checkpoint()
     n_checkpoint_slots = orig_pos_embed.shape[1] - 1  # exclude CLS
     usable, dropped = usable_channels_for_checkpoint(n_checkpoint_slots)
@@ -217,7 +217,7 @@ def load_frozen_labram(n_chans, n_times, device, channels=None):
     dynamically-determined usable subset for whichever checkpoint was actually downloaded this
     run) and whose temporal_embedding has been sliced to this experiment's patch count.
 
-    TMLR round-3 revision, Task A1 fix: the braindecode ``Labram`` constructor defaults to
+    Weight-loading fix: the braindecode ``Labram`` constructor defaults to
     ``qk_norm=None, init_values=None``, which does not create the per-block query/key-normalization
     LayerNorms or layer-scale (``gamma_1``/``gamma_2``) parameters that the official LaBraM
     architecture has and that this checkpoint was pretrained with. Constructing the model without
@@ -230,9 +230,9 @@ def load_frozen_labram(n_chans, n_times, device, channels=None):
     values are overwritten by the loaded state dict regardless of this placeholder) makes every
     one of those 72 keys load correctly, with zero remaining ``unexpected_keys``.
 
-    TMLR round-3 revision, Task A2/A3 fix: the checkpoint's own position_embedding size (number of
+    Channel-slot fix: the checkpoint's own position_embedding size (number of
     channel slots) is read dynamically rather than assumed to be 64 -- observed to vary across
-    environments/download times (65 vs. 129 slots seen this round) -- see
+    environments/download times (65 vs. 129 slots seen) -- see
     `usable_channels_for_checkpoint` / `get_labram_channels`."""
     from functools import partial
 

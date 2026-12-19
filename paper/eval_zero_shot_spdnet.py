@@ -59,7 +59,7 @@ def train_mlp_head(feats, labels, n_classes, device):
 
 def run(subjects=None, device: str = None, cov_estimator: str = "lwf", checkpoint_suffix: str = None):
     """cov_estimator: must match the estimator the frozen checkpoint was pretrained with (added
-    for the factorial preprocessing-vs-architecture experiment, TMLR revision Phase IV).
+    for the factorial preprocessing-vs-architecture experiment, paper/eval_factorial.py).
     checkpoint_suffix: defaults to matching cov_estimator's convention (train_spdnet.py's
     "_corrcov" suffix when cov_estimator != "lwf"); pass explicitly to override."""
     config.set_seed(config.SEED)

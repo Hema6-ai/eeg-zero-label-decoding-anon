@@ -1,7 +1,7 @@
 # Published LaBraM numbers on BCI Competition IV 2a (4-class motor imagery)
 
 Five papers were checked (full text read via arXiv HTML, not abstracts only): the original LaBraM
-paper, CBraMod (explicitly named in the task), EEG-FM-Bench (already cited in this manuscript as
+paper, CBraMod, EEG-FM-Bench (already cited in this manuscript as
 `xiong2025eegfmbench`), and two papers already cited for other reasons (`zhou2026eegfmaudit`,
 `liu2025mirepnet`) that turned out to also report LaBraM-on-BCI-IV-2a numbers. No number below is
 assumed; each was read directly from the paper's own text/tables.

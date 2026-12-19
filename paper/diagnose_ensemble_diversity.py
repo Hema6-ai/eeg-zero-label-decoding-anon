@@ -1,4 +1,4 @@
-"""TMLR round-3 revision, Task E1: ensemble diversity. Reuses
+"""Ensemble diversity diagnostic. Reuses
 `paper.eval_mekt_ensemble`'s exact, verified computation (does not modify or re-tune that module,
 per its own "do not tune" docstring) to additionally report, per held-out fold:
   - each of the 8 members' own (argmax) accuracy

@@ -1,10 +1,9 @@
 """Strict inductive vs. transductive target-data access.
 
-Directly answers reviewer Suggestion 1 ("clarify strict zero-shot decoding vs. transductive
-adaptation using unlabeled target-subject data") with a quantitative comparison, rather than only
-the qualitative terminology note already in Section 3.1 (sec:canon). For FgMDM and MDM (BCI-IV 2a,
-LOSO, default window [0,3]s -- window held fixed since this task isolates TARGET-DATA ACCESS, not
-preprocessing), compares five target-side regimes that differ only in how much of the held-out
+Clarifies strict zero-shot decoding vs. transductive adaptation using unlabeled target-subject
+data with a quantitative comparison, rather than only the qualitative terminology note already in
+Section 3.1 (sec:canon). For FgMDM and MDM (BCI-IV 2a, LOSO, default window [0,3]s -- window held
+fixed since this isolates TARGET-DATA ACCESS, not preprocessing), compares five target-side regimes that differ only in how much of the held-out
 subject's own unlabeled data each is allowed to see before producing a prediction, from least to
 most target-data-hungry:
 

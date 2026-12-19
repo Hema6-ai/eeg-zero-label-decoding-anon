@@ -32,7 +32,7 @@ def prepare_covariances(subjects=None, source: str = "physionet", cov_estimator:
     source: "physionet" (default) or "bnci" -- see paper/data.py::load_bnci_pretrain docstring.
     cov_estimator: "lwf" (default, reproduces the manuscript's checkpoints) or any other
     pyriemann.estimation.Covariances estimator (e.g. "corr") -- added for the factorial
-    preprocessing-vs-architecture experiment (TMLR revision, Phase IV)."""
+    preprocessing-vs-architecture experiment (paper/eval_factorial.py)."""
     if source == "bnci":
         X, y, subject_ids, label_encoder, subject_encoder = load_bnci_pretrain_labeled(subjects)
     else:

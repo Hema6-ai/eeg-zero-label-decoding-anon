@@ -13,9 +13,9 @@ subjects (see README / config.PRETRAIN_SUBJECTS); evaluating them zero-shot WITH
 leak each held-out subject's own unlabeled data into its own encoder's pretraining corpus. The
 original project explicitly identified and avoided this (final_results_table.csv row 27 notes a
 3-way ensemble step was "skipped per protocol...would have been invalid anyway: SPDNet/RT-v2 were
-pretrained on all 109 PhysionetMI subjects, overlapping with this eval set"). See
-reports/data_leakage_audit.md for the full discussion and the reversed-pretraining-direction fix
-(pretrain on BCI-IV 2a instead) used for the deep-learning PhysioNet comparison on Kaggle.
+pretrained on all 109 PhysionetMI subjects, overlapping with this eval set"). The
+deep-learning PhysioNet comparison run on Kaggle uses a reversed-pretraining-direction fix
+instead (pretrain on BCI-IV 2a, not PhysioNet).
 
     python -m paper.eval_physionet_comprehensive
     python -m paper.eval_physionet_comprehensive --subjects 1-10   # smoke test

@@ -1,18 +1,18 @@
 """Isolates which pipeline difference (identified in
-reports/round7/PIPELINE_DIFFERENCES.md) explains the gap between the fixed-split benchmark result
-(41.98%, Task A2 round 6) and the 9-fold LOSO average (28.50%, round 5) -- NOT training-set size,
+reports/preprocessing_pipeline_differences.md) explains the gap between the fixed-split benchmark
+result (41.98%) and the 9-fold LOSO average (28.50%) -- NOT training-set size,
 since the fixed split uses fewer training subjects (5) than LOSO (8 per fold) yet scores higher.
 
 Factorial cells (preprocessing P x split structure S), official LaBraM code/checkpoint/recipe,
 3 seeds each:
-  (P1,S1) fixed split, benchmark preprocessing   -- already run (round 6): 41.98%
+  (P1,S1) fixed split, benchmark preprocessing   -- already run: 41.98%
   (P1,S2) 9-fold LOSO,  benchmark preprocessing  -- NEW, this script
   (P2,S1) fixed split,  our LOSO preprocessing   -- NEW, this script
-  (P2,S2) 9-fold LOSO,  our LOSO preprocessing   -- already run (round 5): 28.50%
+  (P2,S2) 9-fold LOSO,  our LOSO preprocessing   -- already run: 28.50%
 P1 = 0.1-75Hz+50Hz-notch, 200Hz, raw microvolt/100, 4s window.
 P2 = 8-32Hz (moabb MotorImagery default), 200Hz, per-trial z-score, 3s window.
 
-Also (Task A3): under P2,S2-style single-held-out-subject folds, but with the training SOURCE
+Also: under P2,S2-style single-held-out-subject folds, but with the training SOURCE
 POOL restricted to exactly {1,2,3,4,5} (matching the fixed split's training subjects) regardless
 of which subject is held out, for held_out in {8,9} specifically -- isolates whether training-pool
 SIZE/COMPOSITION itself (not preprocessing, not split mechanics) explains any of the gap, holding
@@ -238,7 +238,7 @@ def run_cell_fixed_split(cell_name, per_subject, input_chans, n_classes, device,
             "full", Xtr, ytr, Xval, yval, Xtest, ytest, input_chans, n_classes, device, seed)
         # Test set (subjects 8+9 pooled) is exactly class-balanced regardless of preprocessing
         # (class balance is a label property), so balanced accuracy == plain accuracy here
-        # exactly -- verified empirically in round 6's P1S1 run (41.98%/41.98%).
+        # exactly -- verified empirically in the P1S1 run (41.98%/41.98%).
         row = {"seed": seed, "accuracy": metrics["accuracy"], "balanced_accuracy": metrics["accuracy"],
                "kappa": metrics["kappa"], "n_epochs": n_epochs, "best_val_acc": best_val_acc}
         rows.append(row)
@@ -329,7 +329,7 @@ def run(cell, seeds=None, device=None):
 
 
 def analyze_a5():
-    """Task A5 (round 7): having established preprocessing as the cause (Task A2's factorial),
+    """Having established preprocessing as the cause (the factorial above),
     this compares every official-implementation LOSO configuration re-run under benchmark
     preprocessing against (a) the same configuration under our old narrowband preprocessing,
     (b) EEGNetv4+EA under the matched 4s window, and (c) chance (kappa vs 0) -- three Holm

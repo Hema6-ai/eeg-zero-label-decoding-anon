@@ -2,7 +2,7 @@
 8-32Hz and official-bandwidth 0.1-75Hz+notch, same-subject positive control, and source-only
 fine-tuning) using the OFFICIAL LaBraM repository's own model code
 (https://github.com/935963004/LaBraM, cloned to a local temp directory, same clone used for the
-round-4 Task A4 embedding cross-check) and its own released checkpoint
+embedding cross-check in paper/diagnose_labram_embedding_crosscheck.py) and its own released checkpoint
 (`checkpoints/labram-base.pth`), instead of the `braindecode` integration every other LaBraM script
 in this project uses. Same probe, folds, metrics, and (for fine-tuning) the same official recipe
 and layer-decay scheme as `eval_labram_source_finetune_v2.py`, but applied to the official model
@@ -101,7 +101,7 @@ def extract_cls_at_depth_official(model, X, input_chans, device, depth, batch_si
     """Official-model equivalent of diagnose_labram_positive_control.py::extract_cls_at_depth:
     manually unrolls forward_features up through exactly `depth` blocks (depth=None = all 12),
     skips fc_norm (whose value is not part of either checkpoint's genuine pretraining, per the
-    round-4 Task A4 finding), and returns the CLS token -- not the mean-pooled patch tokens
+    embedding cross-check in paper/diagnose_labram_embedding_crosscheck.py), and returns the CLS token -- not the mean-pooled patch tokens
     forward_cls_official uses, matching the positive control's own best-variant convention."""
     n_blocks = len(model.blocks) if depth is None else depth
     feats = []
@@ -479,7 +479,7 @@ def run_finetune(mode, subjects=None, device=None, seeds=None):
 
 
 def analyze():
-    """Task A3: official vs braindecode paired comparisons, kappa vs 0, and vs EEGNetv4+EA, all
+    """Official vs braindecode paired comparisons, kappa vs 0, and vs EEGNetv4+EA, all
     under one Holm family. Reuses paper.stats_analysis's shared paired-test/bootstrap machinery."""
     import json
     from scipy.stats import wilcoxon
@@ -571,7 +571,7 @@ def analyze():
     # each is a distinct question tested across the same handful of official-model variants;
     # pooling everything into one family would let an unrelated family's comparisons inflate
     # everyone's correction threshold, which is not standard practice and is not done elsewhere in
-    # this project (e.g. Task A3's own 4-comparison family groups only directly related tests).
+    # this project (e.g. the function above groups only directly related tests into each family).
     impl_family = holm_bonferroni(comparisons[:5])
     eegnet_family = holm_bonferroni(comparisons[5:])
     chance_family = holm_bonferroni(chance_results)

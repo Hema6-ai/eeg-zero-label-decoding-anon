@@ -1,9 +1,9 @@
 """Zero-shot LOSO evaluation of deep-learning (Family 1/2) methods WITHIN PhysioNet's full subject
-population, addressing TMLR review Critical Issue B (comprehensive method-family comparison was
-not reproduced on the larger dataset) for the self-supervised / geometric-deep-learning families.
+population, extending the comprehensive method-family comparison to the larger dataset for the
+self-supervised / geometric-deep-learning families.
 
-Protocol note (see paper/data.py::load_bnci_pretrain docstring and reports/data_leakage_audit.md
-for the full discussion): the manuscript's existing checkpoints were pretrained on ALL 109
+Protocol note (see paper/data.py::load_bnci_pretrain docstring for the full discussion): the
+manuscript's existing checkpoints were pretrained on ALL 109
 PhysioNet subjects, so they cannot be validly zero-shot evaluated WITHIN PhysioNet (each held-out
 subject's own unlabeled data would already be in its own encoder's pretraining corpus -- the
 original project explicitly identified and avoided exactly this, see

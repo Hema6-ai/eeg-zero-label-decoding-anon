@@ -1,9 +1,9 @@
-"""Statistical analysis for task E3 (paper/eval_e3_physionet_factorial.py): main effects of
+"""Statistical analysis for paper/eval_e3_physionet_factorial.py: main effects of
 covariance estimator, method, and time window at PhysioNet scale (up to 109 subjects), using the
 exact same subject-paired Wilcoxon + bootstrap-CI + rank-biserial methodology as
 paper/stats_factorial.py (reused directly, not reimplemented), Holm-corrected across every
-contrast in this file (not per-lever) since this is the headline comparison for reviewer Critical
-Issue 2.
+contrast in this file (not per-lever) since this is the headline comparison strengthening the
+statistical evidence for time-window and covariance-estimator selection.
 
     python -m paper.stats_e3_physionet_factorial
 """

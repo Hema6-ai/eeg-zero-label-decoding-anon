@@ -57,8 +57,7 @@ def main():
         "FgMDM (batch EA)", load_e6_condition("fgmdm", "batch_ea"))
     pending.append("alignment_on_off (physionet): no per-subject FgMDM-without-EA file exists in "
                     "this repo for PhysioNet -- would require a new (cheap, classical, CPU-tractable) "
-                    "run, not currently part of any listed E-task; flagged for the author to decide "
-                    "whether it is worth adding.")
+                    "run not yet performed; disclosed here rather than fabricated.")
 
     # --- Covariance features vs. raw-EEG encoders (FgMDM vs MAE-only) ---
     # NOTE: paper/results/zero_shot_mae_only.csv is a STALE, incomplete 3-subject partial run
@@ -84,13 +83,15 @@ def main():
                     "averaged-over-nuisance-factors main-effect analysis in Section 10.1 "
                     "(sec:factorial, Table 4) -- not recomputed here to avoid a second, "
                     "differently-pooled p-value for the same question; see that table directly.")
-    pending.append("window_effect (physionet): task E3 is now COMPLETE -- not duplicated here to "
-                    "avoid a second, differently-pooled p-value for the same question; see "
+    pending.append("window_effect (physionet): already reported in Section 10.1's PhysioNet "
+                    "factorial -- not duplicated here to avoid a second, differently-pooled p-value "
+                    "for the same question; see "
                     "paper/results/e3_physionet_factorial_statistical_analysis.csv directly "
                     "(headline: default -> (0.3,2.5), +1.73pp, p=0.0798, NOT Holm-significant -- "
                     "does not replicate BCI-IV 2a's significant result at this larger n=30).")
     pending.append("estimator_effect (bci2a): same as window_effect -- see Section 10.1/Table 4.")
-    pending.append("estimator_effect (physionet): task E3 is now COMPLETE -- see "
+    pending.append("estimator_effect (physionet): already reported in Section 10.1's PhysioNet "
+                    "factorial -- see "
                     "paper/results/e3_physionet_factorial_statistical_analysis.csv directly "
                     "(lwf -> corr, -0.08pp, p=0.9274, not significant -- consistent null on both "
                     "datasets).")
@@ -145,8 +146,9 @@ def main():
         for arch_name, fname in archs.items():
             add(f"architecture_gap_vs_fgmdm", dataset, arch_name, load_baseline_dict(R(fname)),
                 "EA+FgMDM", fgmdm_dict)
-    # Task E1 is now fully complete (all 3 architectures, both datasets) -- no longer pending.
-    pending.append("architecture_gap_vs_fgmdm (CBraMod/BIOT, both datasets): pending task E2.")
+    pending.append("architecture_gap_vs_fgmdm (CBraMod/BIOT, both datasets): not available -- "
+                    "CBraMod fails to load (documented upstream bug) and BIOT is excluded for "
+                    "channel-scheme incompatibility; see manuscript Limitations.")
     pending.append("architecture_gap_vs_fgmdm (Riemannian Transformer v2, MAE-only, MAE+GRL on "
                     "bci2a): the only local per-subject CSVs for these methods on BCI-IV 2a are "
                     "stale 3-subject partial runs (see code comment above) that do not match the "

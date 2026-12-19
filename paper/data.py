@@ -85,11 +85,10 @@ def load_bnci_pretrain(subjects=None, align: str = "none"):
     """Returns (X, subject_ids, subject_encoder) from BNCI2014_001 (BCI-IV 2a), for use as an
     ALTERNATIVE pretraining source -- the reverse direction from this project's default setup
     (PhysioNet pretrain -> BCI-IV 2a zero-shot eval). Needed for the PhysioNet-comprehensive
-    deep-learning comparison added in TMLR review response: the existing PhysioNet-pretrained
-    encoders cannot be validly zero-shot evaluated WITHIN PhysioNet itself (each held-out subject's
-    unlabeled data would already have been seen during that encoder's pretraining -- see
-    reports/data_leakage_audit.md). Mirrors load_physionet_pretrain exactly, with BNCI2014_001
-    substituted for PhysionetMI.
+    deep-learning comparison: the existing PhysioNet-pretrained encoders cannot be validly
+    zero-shot evaluated WITHIN PhysioNet itself (each held-out subject's unlabeled data would
+    already have been seen during that encoder's pretraining). Mirrors load_physionet_pretrain
+    exactly, with BNCI2014_001 substituted for PhysionetMI.
     """
     subjects = subjects or config.EVAL_SUBJECTS
     paradigm = get_paradigm()

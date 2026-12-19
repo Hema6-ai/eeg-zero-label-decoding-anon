@@ -4,7 +4,7 @@ element both papers specify identically -- a fixed subject split (1-5 train, 6-7
 8-9 test, "subject-independent", not LOSO) and a 4-second post-cue window -- using the OFFICIAL
 LaBraM repository code and checkpoint, LaBraM's own official preprocessing and fine-tuning
 recipe (since neither paper gives a usable LaBraM-specific recipe; see
-reports/round6/LABRAM_BENCHMARK.md for exactly what each paper does and does not specify).
+reports/labram_benchmark.md for exactly what each paper does and does not specify).
 
 This is NOT a literal reproduction of either paper's exact number -- no paper's protocol is fully
 specified (both are missing LaBraM's own learning rate and/or the exact channel list, and the two
@@ -14,7 +14,7 @@ recipe substituted for the missing pieces, and reports the gap to both published
 
 Preprocessing: 0.1-75Hz bandpass + 50Hz notch + 200Hz resample + microvolt/100 scaling (LaBraM's
 own official convention, matching zhou2026eegfmaudit's explicit "foundation-model pathway" spec
-and this project's own round-5 official-implementation checks).
+and this project's own official-implementation checks elsewhere, e.g. paper/eval_labram_official.py).
 Window: 4s post-cue (tmin=0, tmax=4 under this project's existing moabb/BNCI2014_001 convention;
 both papers describe a "4-second" window without giving the exact tmin/tmax reference point, so
 this is the standard cue-relative convention nearly universal in BCI-IV-2a deep-learning papers,
@@ -101,8 +101,9 @@ def _load_subject_pooled(subject, channels):
 
 def _load_subject_pooled_with_sessions(subject, channels):
     """Like _load_subject_pooled, but also returns is_train (per-trial boolean, True for BCI-IV
-    2a's native training session) -- used by round-7 Task A5's benchmark-preprocessing positive
-    control, which needs the same-subject native train/test session split, not pooled sessions."""
+    2a's native training session) -- used by the benchmark-preprocessing positive
+    control (paper/verify_all_claims.py), which needs the same-subject native train/test session
+    split, not pooled sessions."""
     from moabb.datasets import BNCI2014_001
 
     dataset = BNCI2014_001()

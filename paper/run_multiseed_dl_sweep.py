@@ -1,4 +1,4 @@
-"""Multi-seed retraining of every Family 1/2 (deep-learning) method, for reviewer-facing
+"""Multi-seed retraining of every Family 1/2 (deep-learning) method, for multi-seed
 robustness validation. Runs all 6 methods (MAE-only, MAE+GRL, MAE+CLUB+SCIN+VIB, Riemannian
 Transformer v1, Riemannian Transformer v2, SPDNet) back-to-back for ONE seed per invocation, so
 PhysioNet's download/cache is shared across all 6 within a single Kaggle session instead of paying

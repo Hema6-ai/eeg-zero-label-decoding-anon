@@ -117,7 +117,7 @@ def block_base():
         "section": "Results, Limitations", "result_file": "paper/results/zero_shot_mekt_ensemble.csv",
         "script": "independent recomputation, this session (100k resamples, seed 42)", "config": "n/a",
         "prediction_artifact": "paper/results/zero_shot_mekt_ensemble.csv",
-        "stats_script": "ad hoc verification (see reports/final_revision_report.md)",
+        "stats_script": "ad hoc verification (independent re-bootstrap, not a standalone script)",
         "verification_status": "VERIFIED (independently re-bootstrapped this session, exact match)",
         "discrepancy_or_limitation": "",
     })
@@ -128,7 +128,7 @@ def block_base():
         "prediction_artifact": "none beyond the documented per-seed point values in final_results_table.csv",
         "stats_script": "",
         "verification_status": "PARTIALLY VERIFIED: arithmetic (mean/std of the 4 documented per-seed values) checked and matches exactly; the underlying per-seed bootstrap-resampling computation itself has no standalone script in this repo to rerun",
-        "discrepancy_or_limitation": "Traceability gap pre-dating this revision; disclosed, not hidden. See reports/final_revision_audit.md.",
+        "discrepancy_or_limitation": "Pre-existing traceability gap; disclosed, not hidden. The 4 per-seed point values are documented in final_results_table.csv, but no standalone script reproduces the bootstrap-resampling computation itself.",
     })
 
     for stats_file, section in [("statistical_tests_bci2a.csv", "Table: pairedstats (BCI-IV 2a, n=9)"),
