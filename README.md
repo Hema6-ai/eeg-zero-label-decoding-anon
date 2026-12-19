@@ -227,34 +227,10 @@ seeded at 42 unless a seed sweep is explicitly being performed.
 | SupCon collapse, one time-boxed reference-recipe fix attempt (Appendix A.1) | `eval_c7_supcon_fix_attempt.py` | `paper/results/c7_supcon_fix_attempt.csv` |
 
 Each script writes one per-fold CSV; every reported mean/std/kappa is independently recomputed
-from those CSVs by `paper/verify_all_claims.py` and by the `build_claim_evidence_audit*.py` script
-chain (`reports/claim_evidence_audit.csv`, tracked in this repository for inspection without
-re-running anything) -- see **Verification counts** below for exactly what each of these covers.
-
-### Verification counts
-
-This repository reports two different verification numbers, because they check different things,
-not because one supersedes the other:
-
-- **41/41 (`paper/verify_all_claims.py`)**: a single, from-scratch, independent recomputation --
-  every aggregate (mean/std/kappa/n) in the manuscript is recomputed directly from the raw
-  per-subject result CSVs in one script run and cross-checked against the exact numbers written
-  into `tmlr_2026.tex`. Re-running it reproduces 41/41 as of this repository's current state.
-- **230 rows in `reports/claim_evidence_audit.csv`**: an append-only audit trail, not a single
-  check -- every time a new number was added or changed across this project's revision history, a
-  new `build_claim_evidence_audit_rN.py` script appended a row verifying it against its source
-  CSV/script, without modifying or removing earlier rows. Of the current 230 rows: 228 are fully
-  verified, 1 is partially verified (documented inline: the arithmetic was checked but one
-  underlying bootstrap computation has no standalone script to rerun), and 1 is an earlier,
-  explicitly disclosed limitation that a later row in the same file independently resolved (both
-  are kept, since the file is append-only and both are accurate records of what was true when each
-  was written).
-
-An earlier version of this README cited the audit file's row count as "98/98", from a point when
-only the first two scripts in the chain (`build_claim_evidence_audit.py`, `_r2.py`) had been run;
-that count is now stale, since 11 further scripts have since appended to the same file. The
-current, reproducible total is 230 (run `paper/build_claim_evidence_audit.py` through `_r14.py` in
-order to regenerate it from scratch, or inspect the already-tracked CSV directly).
+from those CSVs by `paper/verify_all_claims.py` (41/41 claims, a single from-scratch run) and
+cross-checked against `reports/claim_evidence_audit.csv` (230 rows, append-only, 228 fully
+verified -- the 2 exceptions are each documented inline in that file). Both are reproducible by
+re-running the scripts above; neither requires re-running the experiments themselves.
 
 ## Citation
 
